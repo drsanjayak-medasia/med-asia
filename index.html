@@ -548,6 +548,24 @@
           </div>
         </div>
 
+        <div id="apptHomeVisitWrapper" class="hidden">
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Home Visit</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="cursor-pointer">
+              <input type="radio" name="apptHomeVisit" value="Yes" class="peer sr-only" />
+              <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-[#0B9B2E] peer-checked:bg-emerald-50/60 text-center text-xs font-extrabold text-slate-800 transition">
+                Yes
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="apptHomeVisit" value="No" checked class="peer sr-only" />
+              <div class="p-2.5 rounded-xl border-2 border-slate-200 peer-checked:border-[#0B9B2E] peer-checked:bg-emerald-50/60 text-center text-xs font-extrabold text-slate-800 transition">
+                No
+              </div>
+            </label>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label for="apptPatientName" class="block text-xs font-bold text-slate-700 mb-1">Patient Full Name <span class="text-[#F31D11]">*</span></label>
@@ -790,6 +808,8 @@
         department: "Orthopaedics & Sports Medicine",
         specialty: "Consultant Sports Orthopaedician & Arthroscopy Surgeon",
         timings: "Mon – Sat • 4:00 PM – 6:00 PM",
+        badgeNote: "Available",
+        ctaLabel: "Book Appointment",
         feeDisplay: "₹500",
         feeNumeric: 500,
         slots: ["4:00 PM – 4:30 PM", "4:30 PM – 5:00 PM", "5:00 PM – 5:30 PM", "5:30 PM – 6:00 PM"]
@@ -801,6 +821,8 @@
         department: "Orthopaedics & Sports Medicine",
         specialty: "Consultant Sports Orthopaedician & Joint Specialist",
         timings: "Mon – Sat • 6:30 PM – 8:30 PM",
+        badgeNote: "By appointment",
+        ctaLabel: "Book Appointment",
         feeDisplay: "₹500",
         feeNumeric: 500,
         slots: ["6:30 PM – 7:00 PM", "7:00 PM – 7:30 PM", "7:30 PM – 8:00 PM", "8:00 PM – 8:30 PM"]
@@ -812,8 +834,10 @@
         department: "E.N.T.",
         specialty: "Consultant E.N.T. & Head and Neck Surgeon",
         timings: "Mon – Sat • 5:00 PM – 6:00 PM",
-        feeDisplay: "₹450",
-        feeNumeric: 450,
+        badgeNote: "By appointment",
+        ctaLabel: "Book Appointment",
+        feeDisplay: "₹550",
+        feeNumeric: 550,
         slots: ["5:00 PM – 5:20 PM", "5:20 PM – 5:40 PM", "5:40 PM – 6:00 PM"]
       },
       {
@@ -822,10 +846,12 @@
         qualifications: "M.B.B.S., M.S., M.Ch. (Vascular)",
         department: "Vascular",
         specialty: "Consultant Vascular & Endovascular Surgeon",
-        timings: "By Appointment • Evening",
+        timings: "Mon – Sat • 4:00 PM – 5:00 PM • By Appointment • Evening",
+        badgeNote: "By appointment",
+        ctaLabel: "Book Appointment",
         feeDisplay: "₹550",
         feeNumeric: 550,
-        slots: ["6:00 PM – 6:30 PM", "6:30 PM – 7:00 PM", "7:00 PM – 7:30 PM"]
+        slots: ["4:00 PM – 4:30 PM", "4:30 PM – 5:00 PM", "6:00 PM – 6:30 PM", "6:30 PM – 7:00 PM"]
       },
       {
         id: "doc-shruthi",
@@ -834,8 +860,10 @@
         department: "Paediatrics",
         specialty: "Consultant Paediatrician & Paediatric Intensivist",
         timings: "Mon – Sat • 5:30 PM – 7:30 PM",
-        feeDisplay: "₹450",
-        feeNumeric: 450,
+        badgeNote: "By appointment",
+        ctaLabel: "Book Appointment",
+        feeDisplay: "₹550",
+        feeNumeric: 550,
         slots: ["5:30 PM – 6:00 PM", "6:00 PM – 6:30 PM", "6:30 PM – 7:00 PM", "7:00 PM – 7:30 PM"]
       },
       {
@@ -846,20 +874,23 @@
         specialty: "General Physician • Geriatric Medicine",
         timings: "Mon–Sat • 7:00 PM – 9:00 PM",
         badgeNote: "By Appointment",
-        feeDisplay: "₹300",
-        feeNumeric: 300,
+        ctaLabel: "Book Appointment",
+        feeDisplay: "₹350",
+        feeNumeric: 350,
         slots: ["7:00 PM – 7:30 PM", "7:30 PM – 8:00 PM", "8:00 PM – 8:30 PM", "8:30 PM – 9:00 PM"]
       },
       {
         id: "doc-salena",
-        name: "Dr. Salena Rose, PT, COMT, FCC",
-        qualifications: "B.P.T., M.P.T., COMT, FCC",
+        name: "Dr. Salena Rose",
+        qualifications: "P.T., C.O.M.T., F.C.C.,",
         department: "Sports physio",
         specialty: "Sports & Musculoskeletal Physiotherapist",
         timings: "Mon – Sat • 10:00 AM – 8:00 PM",
-        feeDisplay: "₹350 – ₹500",
-        feeNumeric: 400,
-        slots: ["10:30 AM – 11:30 AM", "12:00 PM – 1:00 PM", "5:00 PM – 6:00 PM", "6:30 PM – 7:30 PM"]
+        badgeNote: "Available",
+        ctaLabel: "Book Appointment/Home Visit",
+        feeDisplay: "₹350 – ₹1000",
+        feeNumeric: 350,
+        slots: ["10:30 AM – 11:30 AM", "12:00 PM – 1:00 PM", "5:00 PM – 6:00 PM", "6:30 PM – 7:30 PM", "Home Visit Slot"]
       }
     ];
 
@@ -1000,7 +1031,7 @@
               onclick="openAppointmentModal('${doc.id}')"
               class="px-4 py-2.5 rounded-xl bg-[#0B9B2E] hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs transition cursor-pointer"
             >
-              Book Appointment
+              ${doc.ctaLabel || "Book Appointment"}
             </button>
           </div>
         </div>
@@ -1018,6 +1049,14 @@
 
       const slotSelect = document.getElementById("apptSlot");
       slotSelect.innerHTML = doc.slots.map(s => `<option value="${s}">${s}</option>`).join("");
+
+      const homeVisitWrapper = document.getElementById("apptHomeVisitWrapper");
+      if (homeVisitWrapper) {
+        const isSalena = doc.id === "doc-salena";
+        homeVisitWrapper.classList.toggle("hidden", !isSalena);
+        const noRadio = document.querySelector('input[name="apptHomeVisit"][value="No"]');
+        if (noRadio) noRadio.checked = true;
+      }
 
       const apptDate = document.getElementById("apptDate");
       if (!apptDate.value) {
@@ -1059,11 +1098,16 @@
       }
       if (hasError) return;
 
+      const homeVisitChoice = activeDoctor.id === "doc-salena"
+        ? (document.querySelector('input[name="apptHomeVisit"]:checked')?.value || "No")
+        : null;
+
       const msg = [
         `*NEW CLINIC APPOINTMENT - Med ASIA*`,
         `Doctor: ${activeDoctor.name} (${activeDoctor.department})`,
         `Date: ${dateEl.value}`,
         `Time Slot: ${slotEl.value}`,
+        homeVisitChoice ? `Home Visit: ${homeVisitChoice}` : "",
         `Patient Name: ${nameEl.value.trim()}`,
         `Mobile: ${phoneEl.value.trim()}`,
         `Consultation Fee: ${activeDoctor.feeDisplay}`,
