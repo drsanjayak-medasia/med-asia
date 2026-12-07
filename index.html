@@ -4027,11 +4027,13 @@
         records = [];
         return;
       }
+      // Match by exact ownerId, or if there's only 1 profile on this device, also include legacy/unassigned records
       records = allRecords.filter((r) => {
+        if (r.ownerId === activeId) return true;
         if (!r.ownerId || r.ownerId === 'default_owner') {
-          return activeId === firstProfileId;
+          return activeId === firstProfileId || pvProfiles.length === 1;
         }
-        return r.ownerId === activeId;
+        return false;
       });
     }
 
@@ -4346,9 +4348,30 @@
       // EXISTING / OLD USER FLOW
       if (!existingProfile) {
         if (gmailVal && gmailVal.includes('@')) {
-          triggerPinError('Account not loaded on this device yet. Tap "Sync & Restore Old Account from Gmail Drive" above first.');
+          document.getElementById('pinErrorMsg').textContent = 'Checking Gmail Drive for your existing account...';
+          const restored = await restoreAccountFromGmailEntry('vault', true);
+          const restoredProfile = findMatchingPvProfile(nameVal, phoneVal, gmailVal);
+          if (restored && restoredProfile) {
+            const enteredHash = await hashPin(pin);
+            if (enteredHash === restoredProfile.pinHash) {
+              if (nameVal) restoredProfile.name = nameVal;
+              if (phoneVal) restoredProfile.phone = phoneVal;
+              if (gmailVal) restoredProfile.gmail = gmailVal;
+              savePvProfiles();
+              activePvProfile = restoredProfile;
+              localStorage.setItem(STORAGE_KEYS.ACTIVE_PROFILE_ID, restoredProfile.id);
+              unlockApp();
+              showToast(`Welcome back, ${restoredProfile.name}! Vault synced & unlocked.`, 'success');
+            } else {
+              triggerPinError(`Account restored from Gmail, but 4-digit PIN is incorrect for ${restoredProfile.name}.`);
+            }
+            return;
+          }
+          currentPinBuffer = '';
+          updatePinDots();
+          return;
         } else {
-          triggerPinError('Old account not found on this device. Enter your Gmail ID & tap Sync & Restore above, or switch to New User.');
+          triggerPinError('Old account not found on this device. Enter your Gmail ID above to sync from cloud, or switch to New User.');
         }
         return;
       }
@@ -6449,9 +6472,29 @@ Return ONLY valid JSON matching this structure:
       // EXISTING / OLD DOCTOR FLOW
       if (!existing) {
         if (gmailVal && gmailVal.includes('@')) {
-          triggerRxPinError('Doctor profile not loaded on this device yet. Tap "Sync & Restore Old Doctor Account from Gmail Drive" above first.');
+          document.getElementById('rxPinErrorMsg').textContent = 'Checking Gmail Drive for your doctor profile...';
+          const restored = await restoreAccountFromGmailEntry('rxpad', true);
+          const restoredDoc = findMatchingRxDoctorProfile(nameVal, phoneVal, gmailVal);
+          if (restored && restoredDoc) {
+            if ((await hashPin(pin)) === restoredDoc.pinHash) {
+              if (nameVal) restoredDoc.name = nameVal;
+              if (phoneVal) restoredDoc.phone = phoneVal;
+              if (gmailVal) restoredDoc.gmail = gmailVal;
+              saveRxDoctorProfiles();
+              activeRxDoctor = restoredDoc;
+              localStorage.setItem(RX_STORAGE_KEYS.ACTIVE_DOC_ID, restoredDoc.id);
+              unlockRxPad();
+              showToast(`Welcome back, ${restoredDoc.name}! Rx Pad synced & unlocked.`, 'success');
+            } else {
+              triggerRxPinError(`Doctor profile restored from Gmail, but 4-digit PIN is incorrect for ${restoredDoc.name}.`);
+            }
+            return;
+          }
+          currentRxPinBuffer = '';
+          updateRxPinDots();
+          return;
         } else {
-          triggerRxPinError('Old doctor profile not found on this device. Enter Gmail ID & tap Sync & Restore above, or switch to New Doctor.');
+          triggerRxPinError('Old doctor profile not found on this device. Enter Gmail ID above to sync from cloud, or switch to New Doctor.');
         }
         return;
       }
@@ -7177,9 +7220,12 @@ Return ONLY valid JSON matching this structure:
       const backupPayload = {
         syncedAt: new Date().toISOString(),
         gmail: email || 'local_user',
+        pvProfiles,
+        rxDoctorProfiles,
         records: allRecords,
         savedDoctorTablets,
         savedClinics,
+        portalServiceHistory,
       };
       const dateStr = new Date().toISOString().split('T')[0];
       const fileName = `medasia_vault_backup_${dateStr}.json`;
@@ -7537,7 +7583,22 @@ Content-Type: ${mimeType}
       }
     }
 
-    async function restoreAccountFromGmailEntry(context) {
+    async function findLatestMedAsiaSyncFileOnDrive(token) {
+      // Search globally across the user's Google Drive (not restricted to a newly-created empty folder)
+      const q = `(name='medasia_vault_sync.json' or name contains 'medasia_vault_backup') and trashed=false`;
+      const searchRes = await fetch(
+        `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&orderBy=modifiedTime desc&pageSize=5&fields=files(id,name,modifiedTime)`,
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      if (!searchRes.ok) {
+        const errBody = await searchRes.text().catch(() => '');
+        throw new Error(`Google Drive search failed (${searchRes.status}). ${errBody.slice(0, 120)}`);
+      }
+      const searchData = await searchRes.json();
+      return searchData.files && searchData.files.length > 0 ? searchData.files[0] : null;
+    }
+
+    async function restoreAccountFromGmailEntry(context, silentWhenCalledFromPin = false) {
       const inputId = context === 'rxpad' ? 'rxEntryGmailInput' : 'pvEntryGmailInput';
       const email = (document.getElementById(inputId)?.value || getSavedGoogleDriveEmail()).trim();
       if (!email || !email.includes('@')) {
@@ -7548,7 +7609,7 @@ Content-Type: ${mimeType}
           setTimeout(() => el.classList.remove('shake-error'), 400);
         }
         showToast('Please enter your Gmail ID first to sync & restore your existing account.', 'error');
-        return;
+        return false;
       }
 
       syncGmailInputValues(email);
@@ -7556,25 +7617,26 @@ Content-Type: ${mimeType}
       if (!clientId) {
         openGoogleDriveConfigModal();
         showToast('Use "Restore from Backup File" or enter your Google OAuth Client ID to restore.', 'info');
-        return;
+        return false;
       }
 
       try {
         showToast(`Connecting to ${email}'s Google Drive to restore your account...`, 'info');
         const token = await requestGoogleDriveTokenPopup(email, clientId);
-        const rootFolderId = await getOrCreateDriveFolder(token, 'MedASIA_Patient_Clinic_Vault');
-        const q = `name='medasia_vault_sync.json' and '${rootFolderId}' in parents and trashed=false`;
-        const searchRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name)`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        const searchData = await searchRes.json();
-        if (!searchData.files || searchData.files.length === 0) {
-          showToast(`No saved cloud backup found yet for ${email}. Switch to "New User" to register first.`, 'info');
-          return;
+        const latestFile = await findLatestMedAsiaSyncFileOnDrive(token);
+
+        if (!latestFile) {
+          const msg = `No vault backup found in ${email}'s Google Drive yet. Make sure you clicked "Sync to Your Google Drive" on your first device using this exact Gmail ID.`;
+          if (context === 'rxpad') {
+            document.getElementById('rxPinErrorMsg').textContent = msg;
+          } else {
+            document.getElementById('pinErrorMsg').textContent = msg;
+          }
+          showToast(msg, 'info');
+          return false;
         }
 
-        const fileId = searchData.files[0].id;
-        const dlRes = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, {
+        const dlRes = await fetch(`https://www.googleapis.com/drive/v3/files/${latestFile.id}?alt=media`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!dlRes.ok) throw new Error(`Download failed (${dlRes.status})`);
@@ -7593,10 +7655,16 @@ Content-Type: ${mimeType}
             ) || rxDoctorProfiles[0];
           if (matchedDoc) {
             renderSavedRxDoctorsDropdown(matchedDoc.id);
-            selectSavedRxDoctor(matchedDoc.id);
-            showToast(`Restored ${matchedDoc.name}'s profile & saved tablets! Enter your 4-digit PIN to open.`, 'success');
+            if (!silentWhenCalledFromPin) {
+              selectSavedRxDoctor(matchedDoc.id);
+              showToast(`Restored ${matchedDoc.name}'s profile & saved tablets! Enter your 4-digit PIN to open.`, 'success');
+            }
+            return true;
           } else {
-            showToast('Cloud data synced! No doctor profile was saved in this backup yet — switch to New Doctor to create one.', 'info');
+            const msg = 'Drive synced, but no Doctor profile was saved in this backup yet — switch to New Doctor to register.';
+            document.getElementById('rxPinErrorMsg').textContent = msg;
+            showToast(msg, 'info');
+            return false;
           }
         } else {
           const matchedUser =
@@ -7607,14 +7675,27 @@ Content-Type: ${mimeType}
             ) || pvProfiles[0];
           if (matchedUser) {
             renderSavedPvProfilesDropdown(matchedUser.id);
-            selectSavedPvProfile(matchedUser.id);
-            showToast(`Restored ${matchedUser.name}'s account & records! Enter your 4-digit PIN to unlock.`, 'success');
+            if (!silentWhenCalledFromPin) {
+              selectSavedPvProfile(matchedUser.id);
+              showToast(`Restored ${matchedUser.name}'s account & records! Enter your 4-digit PIN to unlock.`, 'success');
+            }
+            return true;
           } else {
-            showToast('Cloud data synced! No vault user profile was saved in this backup yet — switch to New User to create one.', 'info');
+            const msg = 'Drive synced, but no Vault user profile was saved in this backup yet — switch to New User to register.';
+            document.getElementById('pinErrorMsg').textContent = msg;
+            showToast(msg, 'info');
+            return false;
           }
         }
       } catch (err) {
-        showToast(err.message || 'Could not restore account from Gmail Drive.', 'error');
+        const errMsg = err.message || 'Could not restore account from Gmail Drive.';
+        if (context === 'rxpad') {
+          document.getElementById('rxPinErrorMsg').textContent = errMsg;
+        } else {
+          document.getElementById('pinErrorMsg').textContent = errMsg;
+        }
+        showToast(errMsg, 'error');
+        return false;
       }
     }
 
@@ -7630,18 +7711,12 @@ Content-Type: ${mimeType}
 
       try {
         const token = await requestGoogleDriveTokenPopup(email, clientId);
-        const rootFolderId = await getOrCreateDriveFolder(token, 'MedASIA_Patient_Clinic_Vault');
-        const q = `name='medasia_vault_sync.json' and '${rootFolderId}' in parents and trashed=false`;
-        const searchRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name)`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        const searchData = await searchRes.json();
-        if (!searchData.files || searchData.files.length === 0) {
+        const latestFile = await findLatestMedAsiaSyncFileOnDrive(token);
+        if (!latestFile) {
           showToast('No backup file found in this Google Drive yet.', 'info');
           return;
         }
-        const fileId = searchData.files[0].id;
-        const dlRes = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, {
+        const dlRes = await fetch(`https://www.googleapis.com/drive/v3/files/${latestFile.id}?alt=media`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!dlRes.ok) throw new Error(`Download failed (${dlRes.status})`);
