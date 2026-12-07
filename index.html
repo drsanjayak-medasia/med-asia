@@ -196,16 +196,27 @@
         </button>
 
         <!-- Right Header Controls -->
-        <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
-          <button
-            type="button"
-            id="backToMenuHeaderBtn"
-            onclick="showFrontHome()"
-            class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white shadow-xs transition cursor-pointer"
-          >
-            <i class="fa-solid fa-grid-2"></i>
-            <span>All Options</span>
-          </button>
+        <div class="flex flex-wrap items-start gap-2.5 self-start sm:self-center">
+          <div id="headerMenuActionsStack" class="hidden flex-col items-stretch gap-1.5">
+            <button
+              type="button"
+              id="backToMenuHeaderBtn"
+              onclick="showFrontHome()"
+              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white shadow-xs transition cursor-pointer"
+            >
+              <i class="fa-solid fa-grid-2"></i>
+              <span>All Options</span>
+            </button>
+            <button
+              type="button"
+              id="saveAndExitBtn"
+              onclick="handleSaveAndExit()"
+              class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-[#0B9B2E] hover:bg-emerald-700 text-white shadow-xs transition cursor-pointer"
+            >
+              <i class="fa-solid fa-cloud-arrow-up text-white"></i>
+              <span id="saveAndExitBtnLabel">Save &amp; Exit</span>
+            </button>
+          </div>
 
           <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-[#0B9B2E] border border-emerald-200">
             <span class="w-2 h-2 rounded-full bg-[#0B9B2E]"></span>
@@ -546,7 +557,7 @@
               </span>
             </div>
             <div>
-              <label for="ownerNameInput" class="block text-[11px] font-semibold text-slate-700 mb-1">Full Name *</label>
+              <label for="ownerNameInput" class="block text-[11px] font-semibold text-slate-700 mb-1">Display Name <span class="text-slate-400 font-normal">(Variable / Not Password-Sensitive)</span></label>
               <input
                 type="text"
                 id="ownerNameInput"
@@ -556,7 +567,7 @@
               />
             </div>
             <div>
-              <label for="ownerPhoneInput" class="block text-[11px] font-semibold text-slate-700 mb-1">Phone Number (with country code) *</label>
+              <label for="ownerPhoneInput" class="block text-[11px] font-extrabold text-teal-900 mb-1">User ID: Mobile Number with Country Code * <span class="text-[10px] font-semibold text-slate-500">(e.g., +91 98765 43210)</span></label>
               <input
                 type="tel"
                 id="ownerPhoneInput"
@@ -604,6 +615,7 @@
                   id="pvSecurityQuestionSelect"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium focus:outline-none focus:border-teal-600"
                 >
+                  <option value="Your most inspiring person in this world?">Your most inspiring person in this world?</option>
                   <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
                   <option value="What was the name of your first school?">What was the name of your first school?</option>
                   <option value="What city were you born in?">What city were you born in?</option>
@@ -1345,7 +1357,7 @@
               </span>
             </div>
             <div>
-              <label for="rxDoctorNameInput" class="block text-[11px] font-semibold text-slate-700 mb-1">Doctor Name *</label>
+              <label for="rxDoctorNameInput" class="block text-[11px] font-semibold text-slate-700 mb-1">Doctor Display Name <span class="text-slate-400 font-normal">(Variable / Not Password-Sensitive)</span></label>
               <input
                 type="text"
                 id="rxDoctorNameInput"
@@ -1355,7 +1367,7 @@
               />
             </div>
             <div>
-              <label for="rxDoctorPhoneInput" class="block text-[11px] font-semibold text-slate-700 mb-1">Phone Number *</label>
+              <label for="rxDoctorPhoneInput" class="block text-[11px] font-extrabold text-indigo-900 mb-1">Doctor User ID: Mobile Number with Country Code * <span class="text-[10px] font-semibold text-slate-500">(e.g., +91 98765 43210)</span></label>
               <input
                 type="tel"
                 id="rxDoctorPhoneInput"
@@ -1403,6 +1415,7 @@
                   id="rxSecurityQuestionSelect"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium focus:outline-none focus:border-indigo-600"
                 >
+                  <option value="Your most inspiring person in this world?">Your most inspiring person in this world?</option>
                   <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
                   <option value="What was the name of your first school?">What was the name of your first school?</option>
                   <option value="What city were you born in?">What city were you born in?</option>
@@ -1943,6 +1956,15 @@
           <i class="fa-solid fa-circle-check"></i>
           <span>Weekly Review</span>
         </div>
+
+        <button
+          type="button"
+          onclick="closeFitnessModal(); handleSaveAndExit();"
+          class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i>
+          <span>Save &amp; Exit</span>
+        </button>
       </div>
     </div>
   </div>
@@ -2414,6 +2436,7 @@
           <div>
             <label for="secLegacyNewQuestionSelect" class="block text-xs font-semibold text-slate-700 mb-1">Choose Security Question *</label>
             <select id="secLegacyNewQuestionSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium">
+              <option value="Your most inspiring person in this world?">Your most inspiring person in this world?</option>
               <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
               <option value="What was the name of your first school?">What was the name of your first school?</option>
               <option value="What city were you born in?">What city were you born in?</option>
@@ -2468,6 +2491,7 @@
         <div>
           <label for="profileSecQuestionSelect" class="block text-xs font-semibold text-slate-700 mb-1">Personal Security Question</label>
           <select id="profileSecQuestionSelect" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium">
+            <option value="Your most inspiring person in this world?">Your most inspiring person in this world?</option>
             <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
             <option value="What was the name of your first school?">What was the name of your first school?</option>
             <option value="What city were you born in?">What city were you born in?</option>
@@ -2631,9 +2655,9 @@
         </div>
 
         <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-950 space-y-1">
-          <p class="font-bold"><i class="fa-solid fa-folder-check text-emerald-700 mr-1.5"></i>What gets synced to your Google Drive?</p>
+          <p class="font-bold"><i class="fa-solid fa-shield-check text-emerald-700 mr-1.5"></i>Single-File Cloud Sync (1 User ID = 1 Gmail)</p>
           <p class="text-[11px] text-emerald-900 leading-relaxed">
-            Creates a <strong>MedASIA_Patient_Clinic_Vault</strong> folder in your own Google Drive containing your records backup (<code class="bg-white px-1 rounded">medasia_vault_sync.json</code>), saved tablets, clinic presets, and uploaded/exported prescription files.
+            Saves everything into a single unified cloud file (<code class="bg-white px-1 rounded">medasia_cloud_state.json</code>) in your Gmail&apos;s private App Data space — no extra folders or duplicate files created in your Drive, and locked strictly to one Mobile User ID per Gmail account.
           </p>
         </div>
 
@@ -2725,25 +2749,37 @@
     // =========================================================================
     // 1. FRONT MENU NAVIGATION
     // =========================================================================
+    let currentActiveSection = 'home';
+
     function showFrontHome() {
+      currentActiveSection = 'home';
       document.getElementById('frontMenuView').classList.remove('hidden');
       document.getElementById('patientVaultWorkspace').classList.add('hidden');
       document.getElementById('clinicSectionView').classList.add('hidden');
       document.getElementById('pharmacySectionView').classList.add('hidden');
       document.getElementById('bloodSectionView').classList.add('hidden');
       document.getElementById('doctorRxWorkspace').classList.add('hidden');
-      document.getElementById('backToMenuHeaderBtn').classList.add('hidden');
+      const stack = document.getElementById('headerMenuActionsStack');
+      if (stack) {
+        stack.classList.add('hidden');
+        stack.classList.remove('flex');
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function openSection(sectionKey) {
+      currentActiveSection = sectionKey;
       document.getElementById('frontMenuView').classList.add('hidden');
       document.getElementById('patientVaultWorkspace').classList.add('hidden');
       document.getElementById('clinicSectionView').classList.add('hidden');
       document.getElementById('pharmacySectionView').classList.add('hidden');
       document.getElementById('bloodSectionView').classList.add('hidden');
       document.getElementById('doctorRxWorkspace').classList.add('hidden');
-      document.getElementById('backToMenuHeaderBtn').classList.remove('hidden');
+      const stack = document.getElementById('headerMenuActionsStack');
+      if (stack) {
+        stack.classList.remove('hidden');
+        stack.classList.add('flex');
+      }
 
       if (sectionKey === 'vault') {
         document.getElementById('patientVaultWorkspace').classList.remove('hidden');
@@ -3934,20 +3970,29 @@
 
     let pvEntryUserType = 'OLD'; // 'OLD' | 'NEW'
 
+    function parseCountryCodePhone(rawPhone) {
+      const trimmed = String(rawPhone || '').trim();
+      const digits = trimmed.replace(/\D/g, '');
+      // Must explicitly start with '+' and country code + subscriber number (10 to 15 total digits)
+      const hasPlusPrefix = /^\+\d{1,4}[\s\-()]*\d{6,12}$/.test(trimmed) || (trimmed.startsWith('+') && digits.length >= 10 && digits.length <= 15);
+      return {
+        valid: hasPlusPrefix,
+        digits,
+        formatted: trimmed,
+      };
+    }
+
     function findMatchingPvProfile(name, phone, gmail = '') {
-      const cleanName = String(name || '').trim().toLowerCase();
       const cleanDigits = normalizePhone(phone);
       const cleanGmail = String(gmail || '').trim().toLowerCase();
-      return (
-        pvProfiles.find((p) => {
-          const pGmail = String(p.gmail || '').trim().toLowerCase();
-          if (cleanGmail && pGmail && pGmail === cleanGmail) return true;
-          const pDigits = normalizePhone(p.phone);
-          if (cleanDigits && cleanDigits.length >= 6 && pDigits === cleanDigits) return true;
-          if (cleanName && p.name.trim().toLowerCase() === cleanName && (!cleanDigits || pDigits === cleanDigits)) return true;
-          return false;
-        }) || null
-      );
+      // User ID is strictly Mobile Number with Country Code (or linked 1:1 Gmail if phone not typed yet)
+      if (cleanDigits && cleanDigits.length >= 10) {
+        return pvProfiles.find((p) => normalizePhone(p.phone) === cleanDigits) || null;
+      }
+      if (cleanGmail) {
+        return pvProfiles.find((p) => String(p.gmail || '').trim().toLowerCase() === cleanGmail) || null;
+      }
+      return null;
     }
 
     function updatePvUserTypeTabsUI() {
@@ -4277,28 +4322,41 @@
       const gmailVal = (document.getElementById('pvEntryGmailInput')?.value || getSavedGoogleDriveEmail()).trim();
       if (gmailVal) syncGmailInputValues(gmailVal);
 
-      const existingProfile = findMatchingPvProfile(nameVal, phoneVal, gmailVal);
+      const parsedPhone = parseCountryCodePhone(phoneVal);
+      if (!parsedPhone.valid) {
+        triggerPinError('User ID must be Mobile Number with Country Code (e.g., +91 98765 43210).');
+        return;
+      }
 
-      if (pvEntryUserType === 'NEW' || pinMode === 'SETUP_1' || pinMode === 'SETUP_2') {
-        if (!nameVal || !phoneVal) {
-          triggerPinError('Please enter your Name & Phone Number first.');
+      // Enforce 1:1 rule: one Gmail ID can only link to one Mobile User ID
+      if (gmailVal && gmailVal.includes('@')) {
+        const gmailOwner = pvProfiles.find(
+          (p) => String(p.gmail || '').trim().toLowerCase() === gmailVal.toLowerCase() && normalizePhone(p.phone) !== parsedPhone.digits
+        );
+        if (gmailOwner) {
+          triggerPinError(`This Gmail ID is already linked to User ID ${gmailOwner.phone}. Only one User ID can sync with one Gmail ID.`);
           return;
         }
+      }
+
+      const existingProfile = pvProfiles.find((p) => normalizePhone(p.phone) === parsedPhone.digits) || null;
+
+      if (pvEntryUserType === 'NEW' || pinMode === 'SETUP_1' || pinMode === 'SETUP_2') {
         if (pinMode === 'SETUP_1') {
           if (existingProfile) {
             setPvEntryUserType('OLD');
-            triggerPinError('Account already exists. Switched to Existing User — enter your 4-digit PIN.');
+            triggerPinError('This Mobile User ID already exists. Switched to Existing User — enter your 4-digit PIN.');
             return;
           }
-          const secQ = document.getElementById('pvSecurityQuestionSelect')?.value || "What is your mother's maiden name?";
+          const secQ = document.getElementById('pvSecurityQuestionSelect')?.value || "Your most inspiring person in this world?";
           const secAns = document.getElementById('pvSecurityAnswerInput')?.value.trim() || '';
           if (!secAns) {
             triggerPinError('Please enter your Security Answer first.');
             return;
           }
           tempSetupOwner = {
-            name: nameVal,
-            phone: phoneVal,
+            name: nameVal || parsedPhone.formatted,
+            phone: parsedPhone.formatted,
             gmail: gmailVal,
             securityQuestion: secQ,
             securityAnswerHash: await hashSecurityAnswer(secAns),
@@ -4308,7 +4366,7 @@
           currentPinBuffer = '';
           updatePinDots();
           document.getElementById('pinStepLabel').textContent = 'Confirm 4-Digit PIN';
-          document.getElementById('pinSubtitle').textContent = `Re-enter 4-digit PIN for ${nameVal}`;
+          document.getElementById('pinSubtitle').textContent = `Re-enter definite 4-digit PIN for ${tempSetupOwner.phone}`;
           return;
         }
 
@@ -4317,14 +4375,14 @@
             pinMode = 'SETUP_1';
             tempSetupPin = '';
             document.getElementById('pinStepLabel').textContent = 'Create 4-Digit PIN';
-            document.getElementById('pinSubtitle').textContent = 'Register Name, Phone No., Security Question & 4-digit PIN';
-            triggerPinError('PINs did not match. Enter new PIN again.');
+            document.getElementById('pinSubtitle').textContent = 'Register Mobile User ID (+Country Code), Security Question & 4-digit PIN';
+            triggerPinError('PINs did not match. Enter new 4-digit PIN again.');
             return;
           }
           const hashed = await hashPin(pin);
           const newUser = {
-            id: 'pv_user_' + Date.now() + '_' + Math.random().toString(36).substring(2, 5),
-            name: tempSetupOwner.name,
+            id: 'pv_user_' + parsedPhone.digits,
+            name: tempSetupOwner.name || parsedPhone.formatted,
             phone: tempSetupOwner.phone,
             gmail: tempSetupOwner.gmail || gmailVal,
             pinHash: hashed,
@@ -4338,9 +4396,9 @@
           localStorage.setItem(STORAGE_KEYS.ACTIVE_PROFILE_ID, newUser.id);
           unlockApp();
           if (newUser.gmail && newUser.gmail.includes('@')) {
-            triggerGoogleDrivePopupSync('vault', true);
+            triggerGoogleDrivePopupSync('vault');
           }
-          showToast(`Registered ${newUser.name} & unlocked vault!`, 'success');
+          showToast(`Registered User ID ${newUser.phone} & unlocked vault!`, 'success');
           return;
         }
       }
@@ -4348,22 +4406,27 @@
       // EXISTING / OLD USER FLOW
       if (!existingProfile) {
         if (gmailVal && gmailVal.includes('@')) {
-          document.getElementById('pinErrorMsg').textContent = 'Checking Gmail Drive for your existing account...';
+          document.getElementById('pinErrorMsg').textContent = 'Checking Gmail cloud for your User ID...';
           const restored = await restoreAccountFromGmailEntry('vault', true);
-          const restoredProfile = findMatchingPvProfile(nameVal, phoneVal, gmailVal);
+          const restoredProfile = pvProfiles.find((p) => normalizePhone(p.phone) === parsedPhone.digits) || null;
+          if (restored && !restoredProfile && pvProfiles.length > 0) {
+            triggerPinError(`This Gmail ID is bound to User ID ${pvProfiles[0].phone}, not ${parsedPhone.formatted}.`);
+            return;
+          }
           if (restored && restoredProfile) {
             const enteredHash = await hashPin(pin);
             if (enteredHash === restoredProfile.pinHash) {
+              // Name is variable / not password-sensitive: allow updating display name freely
               if (nameVal) restoredProfile.name = nameVal;
-              if (phoneVal) restoredProfile.phone = phoneVal;
+              restoredProfile.phone = parsedPhone.formatted;
               if (gmailVal) restoredProfile.gmail = gmailVal;
               savePvProfiles();
               activePvProfile = restoredProfile;
               localStorage.setItem(STORAGE_KEYS.ACTIVE_PROFILE_ID, restoredProfile.id);
               unlockApp();
-              showToast(`Welcome back, ${restoredProfile.name}! Vault synced & unlocked.`, 'success');
+              showToast(`Welcome back, ${restoredProfile.name || restoredProfile.phone}! Vault synced & unlocked.`, 'success');
             } else {
-              triggerPinError(`Account restored from Gmail, but 4-digit PIN is incorrect for ${restoredProfile.name}.`);
+              triggerPinError(`Incorrect 4-digit PIN for User ID ${restoredProfile.phone}.`);
             }
             return;
           }
@@ -4371,15 +4434,16 @@
           updatePinDots();
           return;
         } else {
-          triggerPinError('Old account not found on this device. Enter your Gmail ID above to sync from cloud, or switch to New User.');
+          triggerPinError('User ID not found on this device. Enter your synced Gmail ID above to restore, or switch to New User.');
         }
         return;
       }
 
+      // Verify definite 4-digit PIN (Name is variable and never blocks sign-in)
       const enteredHash = await hashPin(pin);
       if (enteredHash === existingProfile.pinHash) {
         if (nameVal) existingProfile.name = nameVal;
-        if (phoneVal) existingProfile.phone = phoneVal;
+        existingProfile.phone = parsedPhone.formatted;
         if (gmailVal) existingProfile.gmail = gmailVal;
         savePvProfiles();
         activePvProfile = existingProfile;
@@ -4389,7 +4453,7 @@
           autoSyncWithDriveInBackground('vault');
         }
       } else {
-        triggerPinError(`Incorrect 4-digit PIN for ${existingProfile.name}.`);
+        triggerPinError(`Incorrect 4-digit PIN for User ID ${existingProfile.phone}.`);
       }
     }
 
@@ -6177,19 +6241,15 @@ Return ONLY valid JSON matching this structure:
     let rxEntryUserType = 'OLD'; // 'OLD' | 'NEW'
 
     function findMatchingRxDoctorProfile(name, phone, gmail = '') {
-      const cleanName = String(name || '').trim().toLowerCase();
       const cleanDigits = normalizePhone(phone);
       const cleanGmail = String(gmail || '').trim().toLowerCase();
-      return (
-        rxDoctorProfiles.find((d) => {
-          const dGmail = String(d.gmail || '').trim().toLowerCase();
-          if (cleanGmail && dGmail && dGmail === cleanGmail) return true;
-          const dDigits = normalizePhone(d.phone);
-          if (cleanDigits && cleanDigits.length >= 6 && dDigits === cleanDigits) return true;
-          if (cleanName && d.name.trim().toLowerCase() === cleanName && (!cleanDigits || dDigits === cleanDigits)) return true;
-          return false;
-        }) || null
-      );
+      if (cleanDigits && cleanDigits.length >= 10) {
+        return rxDoctorProfiles.find((d) => normalizePhone(d.phone) === cleanDigits) || null;
+      }
+      if (cleanGmail) {
+        return rxDoctorProfiles.find((d) => String(d.gmail || '').trim().toLowerCase() === cleanGmail) || null;
+      }
+      return null;
     }
 
     function updateRxUserTypeTabsUI() {
@@ -6403,28 +6463,41 @@ Return ONLY valid JSON matching this structure:
       const gmailVal = (document.getElementById('rxEntryGmailInput')?.value || getSavedGoogleDriveEmail()).trim();
       if (gmailVal) syncGmailInputValues(gmailVal);
 
-      const existing = findMatchingRxDoctorProfile(nameVal, phoneVal, gmailVal);
+      const parsedPhone = parseCountryCodePhone(phoneVal);
+      if (!parsedPhone.valid) {
+        triggerRxPinError('Doctor User ID must be Mobile Number with Country Code (e.g., +91 98765 43210).');
+        return;
+      }
 
-      if (rxEntryUserType === 'NEW' || rxPinMode === 'SETUP_1' || rxPinMode === 'SETUP_2') {
-        if (!nameVal || !phoneVal) {
-          triggerRxPinError('Enter Doctor Name & Phone Number first.');
+      // Enforce 1:1 rule: one Gmail ID can only link to one Doctor Mobile User ID
+      if (gmailVal && gmailVal.includes('@')) {
+        const gmailOwner = rxDoctorProfiles.find(
+          (d) => String(d.gmail || '').trim().toLowerCase() === gmailVal.toLowerCase() && normalizePhone(d.phone) !== parsedPhone.digits
+        );
+        if (gmailOwner) {
+          triggerRxPinError(`This Gmail ID is already linked to Doctor User ID ${gmailOwner.phone}. Only one User ID can sync with one Gmail ID.`);
           return;
         }
+      }
+
+      const existing = rxDoctorProfiles.find((d) => normalizePhone(d.phone) === parsedPhone.digits) || null;
+
+      if (rxEntryUserType === 'NEW' || rxPinMode === 'SETUP_1' || rxPinMode === 'SETUP_2') {
         if (rxPinMode === 'SETUP_1') {
           if (existing) {
             setRxEntryUserType('OLD');
-            triggerRxPinError('Doctor profile exists. Switched to Existing Doctor — enter your 4-digit PIN.');
+            triggerRxPinError('Doctor User ID already exists. Switched to Existing Doctor — enter your 4-digit PIN.');
             return;
           }
-          const secQ = document.getElementById('rxSecurityQuestionSelect')?.value || "What is your mother's maiden name?";
+          const secQ = document.getElementById('rxSecurityQuestionSelect')?.value || "Your most inspiring person in this world?";
           const secAns = document.getElementById('rxSecurityAnswerInput')?.value.trim() || '';
           if (!secAns) {
             triggerRxPinError('Enter your Security Answer first.');
             return;
           }
           tempRxSetupDoctor = {
-            name: nameVal,
-            phone: phoneVal,
+            name: nameVal || parsedPhone.formatted,
+            phone: parsedPhone.formatted,
             gmail: gmailVal,
             securityQuestion: secQ,
             securityAnswerHash: await hashSecurityAnswer(secAns),
@@ -6434,7 +6507,7 @@ Return ONLY valid JSON matching this structure:
           currentRxPinBuffer = '';
           updateRxPinDots();
           document.getElementById('rxPinStepLabel').textContent = 'Confirm 4-Digit PIN';
-          document.getElementById('rxPinSubtitle').textContent = `Re-enter PIN for ${nameVal}`;
+          document.getElementById('rxPinSubtitle').textContent = `Re-enter definite 4-digit PIN for ${tempRxSetupDoctor.phone}`;
           return;
         }
 
@@ -6447,8 +6520,8 @@ Return ONLY valid JSON matching this structure:
             return;
           }
           const newDoc = {
-            id: 'rx_doc_' + Date.now() + '_' + Math.random().toString(36).substring(2, 5),
-            name: tempRxSetupDoctor.name,
+            id: 'rx_doc_' + parsedPhone.digits,
+            name: tempRxSetupDoctor.name || parsedPhone.formatted,
             phone: tempRxSetupDoctor.phone,
             gmail: tempRxSetupDoctor.gmail || gmailVal,
             pinHash: await hashPin(pin),
@@ -6462,9 +6535,9 @@ Return ONLY valid JSON matching this structure:
           localStorage.setItem(RX_STORAGE_KEYS.ACTIVE_DOC_ID, newDoc.id);
           unlockRxPad();
           if (newDoc.gmail && newDoc.gmail.includes('@')) {
-            triggerGoogleDrivePopupSync('rxpad', true);
+            triggerGoogleDrivePopupSync('rxpad');
           }
-          showToast(`Registered ${newDoc.name} & opened Rx Pad!`, 'success');
+          showToast(`Registered Doctor User ID ${newDoc.phone} & opened Rx Pad!`, 'success');
           return;
         }
       }
@@ -6472,21 +6545,25 @@ Return ONLY valid JSON matching this structure:
       // EXISTING / OLD DOCTOR FLOW
       if (!existing) {
         if (gmailVal && gmailVal.includes('@')) {
-          document.getElementById('rxPinErrorMsg').textContent = 'Checking Gmail Drive for your doctor profile...';
+          document.getElementById('rxPinErrorMsg').textContent = 'Checking Gmail cloud for your Doctor User ID...';
           const restored = await restoreAccountFromGmailEntry('rxpad', true);
-          const restoredDoc = findMatchingRxDoctorProfile(nameVal, phoneVal, gmailVal);
+          const restoredDoc = rxDoctorProfiles.find((d) => normalizePhone(d.phone) === parsedPhone.digits) || null;
+          if (restored && !restoredDoc && rxDoctorProfiles.length > 0) {
+            triggerRxPinError(`This Gmail ID is bound to Doctor User ID ${rxDoctorProfiles[0].phone}, not ${parsedPhone.formatted}.`);
+            return;
+          }
           if (restored && restoredDoc) {
             if ((await hashPin(pin)) === restoredDoc.pinHash) {
               if (nameVal) restoredDoc.name = nameVal;
-              if (phoneVal) restoredDoc.phone = phoneVal;
+              restoredDoc.phone = parsedPhone.formatted;
               if (gmailVal) restoredDoc.gmail = gmailVal;
               saveRxDoctorProfiles();
               activeRxDoctor = restoredDoc;
               localStorage.setItem(RX_STORAGE_KEYS.ACTIVE_DOC_ID, restoredDoc.id);
               unlockRxPad();
-              showToast(`Welcome back, ${restoredDoc.name}! Rx Pad synced & unlocked.`, 'success');
+              showToast(`Welcome back, ${restoredDoc.name || restoredDoc.phone}! Rx Pad synced & unlocked.`, 'success');
             } else {
-              triggerRxPinError(`Doctor profile restored from Gmail, but 4-digit PIN is incorrect for ${restoredDoc.name}.`);
+              triggerRxPinError(`Incorrect 4-digit PIN for Doctor User ID ${restoredDoc.phone}.`);
             }
             return;
           }
@@ -6494,14 +6571,14 @@ Return ONLY valid JSON matching this structure:
           updateRxPinDots();
           return;
         } else {
-          triggerRxPinError('Old doctor profile not found on this device. Enter Gmail ID above to sync from cloud, or switch to New Doctor.');
+          triggerRxPinError('Doctor User ID not found on this device. Enter synced Gmail ID above to restore, or switch to New Doctor.');
         }
         return;
       }
 
       if ((await hashPin(pin)) === existing.pinHash) {
         if (nameVal) existing.name = nameVal;
-        if (phoneVal) existing.phone = phoneVal;
+        existing.phone = parsedPhone.formatted;
         if (gmailVal) existing.gmail = gmailVal;
         saveRxDoctorProfiles();
         activeRxDoctor = existing;
@@ -6511,7 +6588,7 @@ Return ONLY valid JSON matching this structure:
           autoSyncWithDriveInBackground('rxpad');
         }
       } else {
-        triggerRxPinError(`Incorrect 4-digit PIN for ${existing.name}.`);
+        triggerRxPinError(`Incorrect 4-digit PIN for Doctor User ID ${existing.phone}.`);
       }
     }
 
@@ -7089,7 +7166,9 @@ Return ONLY valid JSON matching this structure:
 
     // Optional: Paste your default Google Cloud Web OAuth Client ID here so users don't have to enter it
     const DEFAULT_GOOGLE_OAUTH_CLIENT_ID = '46604658417-0nk0stl3cg8b8dcpksddenark3vj6ejm.apps.googleusercontent.com';
-    const GDRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+    // Single hidden application file in Google Drive appDataFolder (zero visible folders/files cluttering Drive)
+    const GDRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
+    const GDRIVE_SINGLE_STATE_FILENAME = 'medasia_cloud_state.json';
     let gdriveAccessToken = null;
     let gdriveTokenExpiry = 0;
 
@@ -7329,77 +7408,118 @@ Return ONLY valid JSON matching this structure:
       });
     }
 
-    async function getOrCreateDriveFolder(token, folderName, parentId = null) {
-      const safeName = folderName.replace(/'/g, "\'");
-      let q = `name='${safeName}' and mimeType='application/vnd.google-apps.folder' and trashed=false`;
-      if (parentId) q += ` and '${parentId}' in parents`;
-
-      const searchRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name)`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!searchRes.ok) throw new Error(`Drive search failed (${searchRes.status})`);
-      const searchData = await searchRes.json();
-      if (searchData.files && searchData.files.length > 0) {
-        return searchData.files[0].id;
+    async function findSingleAppDataFile(token) {
+      const q = `name='${GDRIVE_SINGLE_STATE_FILENAME}' and trashed=false`;
+      const res = await fetch(
+        `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${encodeURIComponent(q)}&orderBy=modifiedTime desc&pageSize=1&fields=files(id,name,modifiedTime)`,
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      if (!res.ok) {
+        const errBody = await res.text().catch(() => '');
+        throw new Error(`Google Drive appData lookup failed (${res.status}). ${errBody.slice(0, 120)}`);
       }
-
-      const meta = {
-        name: folderName,
-        mimeType: 'application/vnd.google-apps.folder',
-      };
-      if (parentId) meta.parents = [parentId];
-
-      const createRes = await fetch('https://www.googleapis.com/drive/v3/files', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(meta),
-      });
-      if (!createRes.ok) throw new Error(`Drive folder create failed (${createRes.status})`);
-      const created = await createRes.json();
-      return created.id;
+      const data = await res.json();
+      return data.files && data.files.length > 0 ? data.files[0] : null;
     }
 
-    async function upsertDriveFile(token, folderId, fileName, blob, mimeType) {
-      const safeName = fileName.replace(/'/g, "\'");
-      const q = `name='${safeName}' and '${folderId}' in parents and trashed=false`;
-      const searchRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id)`, {
+    async function readSingleAppDataPayload(token) {
+      const existingFile = await findSingleAppDataFile(token);
+      if (!existingFile) return null;
+      const dlRes = await fetch(`https://www.googleapis.com/drive/v3/files/${existingFile.id}?alt=media`, {
         headers: { Authorization: `Bearer ${token}` },
       });
-      const searchData = searchRes.ok ? await searchRes.json() : { files: [] };
-      const existingId = searchData.files && searchData.files[0] ? searchData.files[0].id : null;
+      if (!dlRes.ok) throw new Error(`Cloud state read failed (${dlRes.status})`);
+      return await dlRes.json();
+    }
 
-      const metadata = existingId ? { name: fileName } : { name: fileName, parents: [folderId] };
-      const boundary = '-------medasia_drive_boundary_' + Date.now();
-      const metaPart = `--${boundary}
-Content-Type: application/json; charset=UTF-8
+    async function writeSingleAppDataPayload(token, payloadObj) {
+      const existingFile = await findSingleAppDataFile(token);
+      const metadata = existingFile
+        ? { name: GDRIVE_SINGLE_STATE_FILENAME }
+        : { name: GDRIVE_SINGLE_STATE_FILENAME, parents: ['appDataFolder'] };
 
-${JSON.stringify(metadata)}
-`;
-      const mediaHeader = `--${boundary}
-Content-Type: ${mimeType}
+      const boundary = '-------medasia_appdata_boundary_' + Date.now();
+      const metaPart = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n`;
+      const mediaHeader = `--${boundary}\r\nContent-Type: application/json\r\n\r\n`;
+      const closeDelimiter = `\r\n--${boundary}--`;
+      const jsonBlob = new Blob([JSON.stringify(payloadObj)], { type: 'application/json' });
 
-`;
-      const closeDelimiter = `
---${boundary}--`;
-
-      const bodyBlob = new Blob([metaPart, mediaHeader, blob, closeDelimiter], {
+      const bodyBlob = new Blob([metaPart, mediaHeader, jsonBlob, closeDelimiter], {
         type: `multipart/related; boundary=${boundary}`,
       });
 
-      const url = existingId
-        ? `https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=multipart`
+      const url = existingFile
+        ? `https://www.googleapis.com/upload/drive/v3/files/${existingFile.id}?uploadType=multipart`
         : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
 
       const upRes = await fetch(url, {
-        method: existingId ? 'PATCH' : 'POST',
+        method: existingFile ? 'PATCH' : 'POST',
         headers: { Authorization: `Bearer ${token}` },
         body: bodyBlob,
       });
-      if (!upRes.ok) throw new Error(`Drive upload failed (${upRes.status})`);
+      if (!upRes.ok) {
+        const errText = await upRes.text().catch(() => '');
+        throw new Error(`Cloud state save failed (${upRes.status}). ${errText.slice(0, 120)}`);
+      }
       return await upRes.json();
+    }
+
+    function buildSingleCloudStatePayload(gmailEmail) {
+      // Enforce 1 Gmail ID <-> 1 User ID (Mobile Number with Country Code)
+      const activePvDigits = activePvProfile ? normalizePhone(activePvProfile.phone) : '';
+      const activeRxDigits = activeRxDoctor ? normalizePhone(activeRxDoctor.phone) : '';
+
+      const boundPvProfiles = activePvProfile
+        ? [activePvProfile]
+        : pvProfiles.length > 0
+        ? [pvProfiles[0]]
+        : [];
+      const boundRxProfiles = activeRxDoctor
+        ? [activeRxDoctor]
+        : rxDoctorProfiles.length > 0
+        ? [rxDoctorProfiles[0]]
+        : [];
+
+      const primaryPvOwnerId = boundPvProfiles[0]?.id || null;
+      const scopedRecords = primaryPvOwnerId
+        ? allRecords.filter((r) => r.ownerId === primaryPvOwnerId || !r.ownerId || r.ownerId === 'default_owner')
+        : allRecords;
+
+      return {
+        schemaVersion: 2,
+        singleAccountBinding: true,
+        boundPvUserIdPhone: boundPvProfiles[0]?.phone || '',
+        boundRxUserIdPhone: boundRxProfiles[0]?.phone || '',
+        syncedAt: new Date().toISOString(),
+        gmail: gmailEmail,
+        pvProfiles: boundPvProfiles,
+        rxDoctorProfiles: boundRxProfiles,
+        records: scopedRecords,
+        savedDoctorTablets,
+        savedClinics,
+        portalServiceHistory,
+      };
+    }
+
+    function verifySingleUserBinding(remotePayload, typedPhone) {
+      const typedDigits = normalizePhone(typedPhone);
+      if (!typedDigits || !remotePayload || typeof remotePayload !== 'object') return { ok: true };
+
+      const remotePvPhone =
+        remotePayload.boundPvUserIdPhone ||
+        (Array.isArray(remotePayload.pvProfiles) && remotePayload.pvProfiles[0] ? remotePayload.pvProfiles[0].phone : '');
+      const remoteRxPhone =
+        remotePayload.boundRxUserIdPhone ||
+        (Array.isArray(remotePayload.rxDoctorProfiles) && remotePayload.rxDoctorProfiles[0] ? remotePayload.rxDoctorProfiles[0].phone : '');
+
+      const remoteDigits = normalizePhone(remotePvPhone || remoteRxPhone);
+      if (remoteDigits && remoteDigits.length >= 10 && remoteDigits !== typedDigits) {
+        return {
+          ok: false,
+          boundPhone: remotePvPhone || remoteRxPhone,
+        };
+      }
+      return { ok: true };
     }
 
     async function triggerGoogleDrivePopupSync(source) {
@@ -7425,62 +7545,104 @@ Content-Type: ${mimeType}
       }
 
       try {
-        showToast(`Opening Google Sign-In pop-up for ${typedEmail}...`, 'info');
+        showToast(`Connecting to ${typedEmail}'s private App Data cloud...`, 'info');
         const token = await requestGoogleDriveTokenPopup(typedEmail, clientId);
 
-        const rootFolderId = await getOrCreateDriveFolder(token, 'MedASIA_Patient_Clinic_Vault');
-        const docsFolderId = await getOrCreateDriveFolder(token, 'Uploaded_Documents_And_Rx', rootFolderId);
+        // Check existing single cloud file first to enforce 1 User ID per Gmail ID
+        const existingRemote = await readSingleAppDataPayload(token);
+        const activePhone =
+          source === 'rxpad'
+            ? activeRxDoctor?.phone || document.getElementById('rxDoctorPhoneInput')?.value || ''
+            : activePvProfile?.phone || document.getElementById('ownerPhoneInput')?.value || '';
 
-        // If triggered from Doctor Rx Pad and patient name is filled, also upload the current prescription JPEG
+        const bindingCheck = verifySingleUserBinding(existingRemote, activePhone);
+        if (!bindingCheck.ok) {
+          showToast(
+            `Sync blocked: ${typedEmail} is already bound to User ID ${bindingCheck.boundPhone}. Only one User ID can sync with one Gmail ID.`,
+            'error'
+          );
+          return;
+        }
+
         if (source === 'rxpad' && isRxUnlocked) {
           const rx = collectRxPadData();
           if (rx.patientName) {
             saveTabletsFromRxToMemory(rx.medicines);
-            const canvas = buildPrescriptionCanvas(rx);
-            const rxBlob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', 0.9));
-            if (rxBlob) {
-              const rxFileName = `Rx_${rx.patientName.replace(/\s+/g, '_')}_${rx.date}.jpg`;
-              await upsertDriveFile(token, docsFolderId, rxFileName, rxBlob, 'image/jpeg');
-            }
           }
         }
 
-        // Upload any new attachments inside patient records into the user's Google Drive folder
-        for (const rec of allRecords) {
-          if (!Array.isArray(rec.images)) continue;
-          for (const att of rec.images) {
-            if (att && !att.gdriveFileId && att.dataUrl && att.dataUrl.startsWith('data:')) {
-              const blob = dataUrlToBlob(att.dataUrl);
-              const safeName = `${(rec.patientName || 'Patient').replace(/[^a-zA-Z0-9_-]/g, '_')}_${att.id}_${att.name || 'doc'}`;
-              const uploaded = await upsertDriveFile(token, docsFolderId, safeName, blob, att.mimeType || blob.type);
-              if (uploaded && uploaded.id) {
-                att.gdriveFileId = uploaded.id;
-              }
-            }
-          }
-        }
-        localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(allRecords));
-
-        // Upload full JSON snapshot (accounts, records, saved tablets, clinic presets & portal saves) to Google Drive
-        const backupPayload = {
-          syncedAt: new Date().toISOString(),
-          gmail: typedEmail,
-          pvProfiles,
-          rxDoctorProfiles,
-          records: allRecords,
-          savedDoctorTablets,
-          savedClinics,
-          portalServiceHistory,
-        };
-        const jsonBlob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
-        await upsertDriveFile(token, rootFolderId, 'medasia_vault_sync.json', jsonBlob, 'application/json');
+        const backupPayload = buildSingleCloudStatePayload(typedEmail);
+        await writeSingleAppDataPayload(token, backupPayload);
 
         const stamp = new Date().toLocaleTimeString();
         localStorage.setItem(GDRIVE_KEYS.LAST_SYNC, stamp);
         updateGoogleDriveStatusUI();
-        showToast(`Synced all accounts & records to ${typedEmail}'s Google Drive!`, 'success');
+        showToast(`Synced single cloud profile to ${typedEmail} (no extra Drive folders created)!`, 'success');
       } catch (err) {
-        showToast(err.message || 'Google Drive sync failed.', 'error');
+        showToast(err.message || 'Google Drive cloud sync failed.', 'error');
+      }
+    }
+
+    async function handleSaveAndExit() {
+      const btn = document.getElementById('saveAndExitBtn');
+      const label = document.getElementById('saveAndExitBtnLabel');
+      const origLabel = label ? label.textContent : 'Save & Exit';
+
+      if (btn) btn.disabled = true;
+      if (label) label.textContent = 'Syncing...';
+
+      try {
+        // 1. Save current workspace state locally
+        if (currentActiveSection === 'vault' && isUnlocked) {
+          saveLocalRecords(false);
+        } else if (currentActiveSection === 'rxpad' && isRxUnlocked) {
+          const rx = collectRxPadData();
+          if (rx && Array.isArray(rx.medicines) && rx.medicines.length > 0) {
+            saveTabletsFromRxToMemory(rx.medicines);
+          }
+          persistSavedClinics();
+        }
+
+        // 2. Sync to Gmail cloud every time Save & Exit is pressed
+        const email = getSavedGoogleDriveEmail();
+        const clientId = getSavedGoogleClientId();
+
+        if (email && email.includes('@') && clientId) {
+          try {
+            let token = gdriveAccessToken && Date.now() < gdriveTokenExpiry ? gdriveAccessToken : null;
+            if (!token) {
+              token = await requestGoogleDriveTokenPopup(email, clientId);
+            }
+            const existingRemote = await readSingleAppDataPayload(token);
+            const activePhone =
+              currentActiveSection === 'rxpad'
+                ? activeRxDoctor?.phone || document.getElementById('rxDoctorPhoneInput')?.value || ''
+                : activePvProfile?.phone || document.getElementById('ownerPhoneInput')?.value || '';
+
+            const bindingCheck = verifySingleUserBinding(existingRemote, activePhone);
+            if (!bindingCheck.ok) {
+              showToast(
+                `Cloud sync skipped: ${email} is bound to User ID ${bindingCheck.boundPhone}. Returning to main menu.`,
+                'error'
+              );
+            } else {
+              const backupPayload = buildSingleCloudStatePayload(email);
+              await writeSingleAppDataPayload(token, backupPayload);
+              const stamp = new Date().toLocaleTimeString();
+              localStorage.setItem(GDRIVE_KEYS.LAST_SYNC, stamp);
+              updateGoogleDriveStatusUI();
+              showToast(`Saved & synced to ${email} Gmail cloud!`, 'success');
+            }
+          } catch (syncErr) {
+            showToast(syncErr?.message || 'Saved locally (Gmail cloud sign-in was skipped).', 'info');
+          }
+        } else {
+          showToast('Saved locally. Link your Gmail ID anytime for automatic cloud sync.', 'info');
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+        if (label) label.textContent = origLabel;
+        showFrontHome();
       }
     }
 
@@ -7491,19 +7653,8 @@ Content-Type: ${mimeType}
         return;
       }
       try {
-        const rootFolderId = await getOrCreateDriveFolder(gdriveAccessToken, 'MedASIA_Patient_Clinic_Vault');
-        const backupPayload = {
-          syncedAt: new Date().toISOString(),
-          gmail: email,
-          pvProfiles,
-          rxDoctorProfiles,
-          records: allRecords,
-          savedDoctorTablets,
-          savedClinics,
-          portalServiceHistory,
-        };
-        const jsonBlob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
-        await upsertDriveFile(gdriveAccessToken, rootFolderId, 'medasia_vault_sync.json', jsonBlob, 'application/json');
+        const backupPayload = buildSingleCloudStatePayload(email);
+        await writeSingleAppDataPayload(gdriveAccessToken, backupPayload);
         localStorage.setItem(GDRIVE_KEYS.LAST_SYNC, new Date().toLocaleTimeString());
         updateGoogleDriveStatusUI();
       } catch (_) {}
@@ -7512,11 +7663,14 @@ Content-Type: ${mimeType}
     function mergeDrivePayloadIntoLocalState(payload, gmailEmail) {
       if (Array.isArray(payload.pvProfiles)) {
         payload.pvProfiles.forEach((p) => {
-          if (!p || !p.id) return;
-          if (gmailEmail && !p.gmail) p.gmail = gmailEmail;
-          const idx = pvProfiles.findIndex(
-            (x) => x.id === p.id || (normalizePhone(x.phone).length >= 6 && normalizePhone(x.phone) === normalizePhone(p.phone))
+          if (!p || !p.phone) return;
+          if (gmailEmail) p.gmail = gmailEmail;
+          const pDigits = normalizePhone(p.phone);
+          // Remove any conflicting local profile bound to the same Gmail with a different phone User ID
+          pvProfiles = pvProfiles.filter(
+            (x) => !(gmailEmail && String(x.gmail || '').trim().toLowerCase() === gmailEmail.toLowerCase() && normalizePhone(x.phone) !== pDigits)
           );
+          const idx = pvProfiles.findIndex((x) => normalizePhone(x.phone) === pDigits);
           if (idx === -1) pvProfiles.push(p);
           else pvProfiles[idx] = { ...pvProfiles[idx], ...p };
         });
@@ -7525,11 +7679,13 @@ Content-Type: ${mimeType}
 
       if (Array.isArray(payload.rxDoctorProfiles)) {
         payload.rxDoctorProfiles.forEach((d) => {
-          if (!d || !d.id) return;
-          if (gmailEmail && !d.gmail) d.gmail = gmailEmail;
-          const idx = rxDoctorProfiles.findIndex(
-            (x) => x.id === d.id || (normalizePhone(x.phone).length >= 6 && normalizePhone(x.phone) === normalizePhone(d.phone))
+          if (!d || !d.phone) return;
+          if (gmailEmail) d.gmail = gmailEmail;
+          const dDigits = normalizePhone(d.phone);
+          rxDoctorProfiles = rxDoctorProfiles.filter(
+            (x) => !(gmailEmail && String(x.gmail || '').trim().toLowerCase() === gmailEmail.toLowerCase() && normalizePhone(x.phone) !== dDigits)
           );
+          const idx = rxDoctorProfiles.findIndex((x) => normalizePhone(x.phone) === dDigits);
           if (idx === -1) rxDoctorProfiles.push(d);
           else rxDoctorProfiles[idx] = { ...rxDoctorProfiles[idx], ...d };
         });
@@ -7583,24 +7739,12 @@ Content-Type: ${mimeType}
       }
     }
 
-    async function findLatestMedAsiaSyncFileOnDrive(token) {
-      // Search globally across the user's Google Drive (not restricted to a newly-created empty folder)
-      const q = `(name='medasia_vault_sync.json' or name contains 'medasia_vault_backup') and trashed=false`;
-      const searchRes = await fetch(
-        `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&orderBy=modifiedTime desc&pageSize=5&fields=files(id,name,modifiedTime)`,
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
-      if (!searchRes.ok) {
-        const errBody = await searchRes.text().catch(() => '');
-        throw new Error(`Google Drive search failed (${searchRes.status}). ${errBody.slice(0, 120)}`);
-      }
-      const searchData = await searchRes.json();
-      return searchData.files && searchData.files.length > 0 ? searchData.files[0] : null;
-    }
-
     async function restoreAccountFromGmailEntry(context, silentWhenCalledFromPin = false) {
       const inputId = context === 'rxpad' ? 'rxEntryGmailInput' : 'pvEntryGmailInput';
+      const phoneInputId = context === 'rxpad' ? 'rxDoctorPhoneInput' : 'ownerPhoneInput';
       const email = (document.getElementById(inputId)?.value || getSavedGoogleDriveEmail()).trim();
+      const typedPhone = (document.getElementById(phoneInputId)?.value || '').trim();
+
       if (!email || !email.includes('@')) {
         const el = document.getElementById(inputId);
         if (el) {
@@ -7621,12 +7765,12 @@ Content-Type: ${mimeType}
       }
 
       try {
-        showToast(`Connecting to ${email}'s Google Drive to restore your account...`, 'info');
+        showToast(`Connecting to ${email}'s private cloud state...`, 'info');
         const token = await requestGoogleDriveTokenPopup(email, clientId);
-        const latestFile = await findLatestMedAsiaSyncFileOnDrive(token);
+        const payload = await readSingleAppDataPayload(token);
 
-        if (!latestFile) {
-          const msg = `No vault backup found in ${email}'s Google Drive yet. Make sure you clicked "Sync to Your Google Drive" on your first device using this exact Gmail ID.`;
+        if (!payload) {
+          const msg = `No cloud data found yet for ${email}. Switch to "New User" to register your User ID (+Country Code) and sync first.`;
           if (context === 'rxpad') {
             document.getElementById('rxPinErrorMsg').textContent = msg;
           } else {
@@ -7636,11 +7780,20 @@ Content-Type: ${mimeType}
           return false;
         }
 
-        const dlRes = await fetch(`https://www.googleapis.com/drive/v3/files/${latestFile.id}?alt=media`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        if (!dlRes.ok) throw new Error(`Download failed (${dlRes.status})`);
-        const payload = await dlRes.json();
+        // Verify 1:1 User ID (Mobile with country code) binding if user already typed a mobile number
+        if (typedPhone) {
+          const bindingCheck = verifySingleUserBinding(payload, typedPhone);
+          if (!bindingCheck.ok) {
+            const mismatchMsg = `This Gmail ID (${email}) is linked only to User ID ${bindingCheck.boundPhone}. Enter that Mobile User ID with country code.`;
+            if (context === 'rxpad') {
+              document.getElementById('rxPinErrorMsg').textContent = mismatchMsg;
+            } else {
+              document.getElementById('pinErrorMsg').textContent = mismatchMsg;
+            }
+            showToast(mismatchMsg, 'error');
+            return false;
+          }
+        }
 
         mergeDrivePayloadIntoLocalState(payload, email);
         localStorage.setItem(GDRIVE_KEYS.LAST_SYNC, new Date().toLocaleTimeString());
@@ -7650,18 +7803,18 @@ Content-Type: ${mimeType}
           const matchedDoc =
             findMatchingRxDoctorProfile(
               document.getElementById('rxDoctorNameInput')?.value,
-              document.getElementById('rxDoctorPhoneInput')?.value,
+              typedPhone,
               email
             ) || rxDoctorProfiles[0];
           if (matchedDoc) {
             renderSavedRxDoctorsDropdown(matchedDoc.id);
             if (!silentWhenCalledFromPin) {
               selectSavedRxDoctor(matchedDoc.id);
-              showToast(`Restored ${matchedDoc.name}'s profile & saved tablets! Enter your 4-digit PIN to open.`, 'success');
+              showToast(`Restored Doctor User ID ${matchedDoc.phone}! Enter your definite 4-digit PIN to open.`, 'success');
             }
             return true;
           } else {
-            const msg = 'Drive synced, but no Doctor profile was saved in this backup yet — switch to New Doctor to register.';
+            const msg = 'Cloud synced, but no Doctor profile was saved in this backup yet — switch to New Doctor to register.';
             document.getElementById('rxPinErrorMsg').textContent = msg;
             showToast(msg, 'info');
             return false;
@@ -7670,25 +7823,25 @@ Content-Type: ${mimeType}
           const matchedUser =
             findMatchingPvProfile(
               document.getElementById('ownerNameInput')?.value,
-              document.getElementById('ownerPhoneInput')?.value,
+              typedPhone,
               email
             ) || pvProfiles[0];
           if (matchedUser) {
             renderSavedPvProfilesDropdown(matchedUser.id);
             if (!silentWhenCalledFromPin) {
               selectSavedPvProfile(matchedUser.id);
-              showToast(`Restored ${matchedUser.name}'s account & records! Enter your 4-digit PIN to unlock.`, 'success');
+              showToast(`Restored User ID ${matchedUser.phone} & records! Enter your definite 4-digit PIN to unlock.`, 'success');
             }
             return true;
           } else {
-            const msg = 'Drive synced, but no Vault user profile was saved in this backup yet — switch to New User to register.';
+            const msg = 'Cloud synced, but no Vault user profile was saved in this backup yet — switch to New User to register.';
             document.getElementById('pinErrorMsg').textContent = msg;
             showToast(msg, 'info');
             return false;
           }
         }
       } catch (err) {
-        const errMsg = err.message || 'Could not restore account from Gmail Drive.';
+        const errMsg = err.message || 'Could not restore account from Gmail cloud.';
         if (context === 'rxpad') {
           document.getElementById('rxPinErrorMsg').textContent = errMsg;
         } else {
@@ -7711,23 +7864,18 @@ Content-Type: ${mimeType}
 
       try {
         const token = await requestGoogleDriveTokenPopup(email, clientId);
-        const latestFile = await findLatestMedAsiaSyncFileOnDrive(token);
-        if (!latestFile) {
-          showToast('No backup file found in this Google Drive yet.', 'info');
+        const payload = await readSingleAppDataPayload(token);
+        if (!payload) {
+          showToast('No cloud backup found in this Gmail account yet.', 'info');
           return;
         }
-        const dlRes = await fetch(`https://www.googleapis.com/drive/v3/files/${latestFile.id}?alt=media`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        if (!dlRes.ok) throw new Error(`Download failed (${dlRes.status})`);
-        const payload = await dlRes.json();
 
         mergeDrivePayloadIntoLocalState(payload, email);
 
         localStorage.setItem(GDRIVE_KEYS.LAST_SYNC, new Date().toLocaleTimeString());
         updateGoogleDriveStatusUI();
         closeGoogleDriveConfigModal();
-        showToast(`Restored accounts & records from ${email}'s Google Drive!`, 'success');
+        showToast(`Restored single cloud state from ${email}!`, 'success');
       } catch (err) {
         showToast(err.message || 'Could not restore from Google Drive.', 'error');
       }
