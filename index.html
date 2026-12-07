@@ -5091,8 +5091,9 @@
 
         disclaimerEl.classList.remove('hidden');
         showToast('Autofilled! Cannot rely completely — please check once.', 'info');
-      } catch {
-        showToast('Could not read text automatically, but file was attached to Prescriptions.', 'error');
+      } catch (err) {
+        const detail = err && err.message ? ` (${err.message})` : '';
+        showToast(`Could not autofill automatically${detail}. File was saved to Prescriptions.`, 'error');
       } finally {
         loadingEl.classList.add('hidden');
         camBtn.disabled = false;
@@ -5100,9 +5101,31 @@
       }
     }
 
+    const GEMINI_AUTOFILL_KEY_STORAGE = 'medasia_gemini_autofill_api_key_v1';
+    const GEMINI_AUTOFILL_MODEL_STORAGE = 'medasia_gemini_autofill_model_v1';
+
+    function getGeminiAutofillApiKey() {
+      const saved = (localStorage.getItem(GEMINI_AUTOFILL_KEY_STORAGE) || '').trim();
+      if (saved) return saved;
+      const entered = window.prompt(
+        'Enter your Google AI Studio Gemini API key once to enable prescription/record autofill (saved locally in this browser):'
+      );
+      if (entered && entered.trim()) {
+        const cleanKey = entered.trim();
+        localStorage.setItem(GEMINI_AUTOFILL_KEY_STORAGE, cleanKey);
+        return cleanKey;
+      }
+      return '';
+    }
+
+    function getGeminiAutofillModel() {
+      return (localStorage.getItem(GEMINI_AUTOFILL_MODEL_STORAGE) || 'gemini-2.5-flash').trim() || 'gemini-2.5-flash';
+    }
+
     async function extractRecordWithGemini(base64Data, mimeType) {
-      const apiKey = '';
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const apiKey = getGeminiAutofillApiKey();
+      const modelName = getGeminiAutofillModel();
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
       const prompt = `Extract structured patient record fields from this prescription, clinic slip, or medical summary image/PDF.
 If any field is unclear or not present, leave it as an empty string "" or empty array [].
@@ -5129,7 +5152,7 @@ Return ONLY valid JSON matching this structure:
 }`;
 
       if (!apiKey) {
-        throw new Error('Gemini API key not configured');
+        throw new Error('Gemini API key not provided');
       }
 
       const response = await fetch(apiUrl, {
@@ -5152,7 +5175,12 @@ Return ONLY valid JSON matching this structure:
       });
 
       if (!response.ok) {
-        throw new Error(`Gemini HTTP ${response.status}`);
+        const errPayload = await response.json().catch(() => ({}));
+        const apiMessage = errPayload?.error?.message || `HTTP ${response.status}`;
+        if (response.status === 400 || response.status === 401 || response.status === 403) {
+          localStorage.removeItem(GEMINI_AUTOFILL_KEY_STORAGE);
+        }
+        throw new Error(apiMessage);
       }
 
       const data = await response.json();
