@@ -479,6 +479,105 @@
           </div>
         </div>
       </button>
+
+    </div>
+  
+    <!-- FREE ACCOUNT DELETION OPTION AT THE BOTTOM -->
+    <div class="bg-white rounded-3xl border-2 border-slate-200 p-5 sm:p-6 shadow-xs space-y-4 mt-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-red-50 text-[#F31D11] border border-red-200 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-user-slash"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Account Deletion</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-[#0B9B2E] border border-emerald-200">
+                Free Option
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Enter your mobile number and 4-digit PIN to view your attached Gmail, remove old cloud/local access, and clear saved browsing history.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div>
+          <label for="freeDelMobileInput" class="block text-xs font-extrabold text-slate-800 mb-1">
+            Mobile Number (with Country Code) *
+          </label>
+          <input
+            type="tel"
+            id="freeDelMobileInput"
+            oninput="refreshFreeDeletionPreview()"
+            placeholder="e.g., +91 98765 43210"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm font-semibold focus:outline-none focus:border-[#F31D11]"
+          />
+        </div>
+        <div>
+          <label for="freeDelPinInput" class="block text-xs font-extrabold text-slate-800 mb-1">
+            4-Digit PIN *
+          </label>
+          <input
+            type="password"
+            id="freeDelPinInput"
+            maxlength="4"
+            inputmode="numeric"
+            pattern="\d{4}"
+            oninput="refreshFreeDeletionPreview()"
+            placeholder="••••"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm font-mono tracking-[0.4em] text-center font-bold focus:outline-none focus:border-[#F31D11]"
+          />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button
+          type="button"
+          onclick="verifyAndInspectFreeAccountDeletion()"
+          class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition cursor-pointer"
+        >
+          <i class="fa-solid fa-magnifying-glass mr-1.5"></i>Check Attached Gmail
+        </button>
+        <span id="freeDelLookupStatus" class="text-xs font-semibold text-slate-500">Enter mobile number &amp; 4-digit PIN</span>
+      </div>
+
+      <div id="freeDelAttachedCard" class="hidden bg-rose-50/70 border-2 border-rose-200 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">Attached Gmail Account</p>
+            <p id="freeDelAttachedGmail" class="text-sm font-extrabold text-slate-900 mt-0.5">—</p>
+            <p id="freeDelAccountMeta" class="text-xs text-slate-600 mt-0.5"></p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800 border border-rose-300">
+            Verified by PIN
+          </span>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs text-amber-950 leading-relaxed space-y-1">
+          <p class="font-extrabold">
+            <i class="fa-solid fa-triangle-exclamation text-amber-700 mr-1"></i>
+            Local Browser &amp; Cloud Deletion Notice
+          </p>
+          <p>
+            For local saving in your browser, you also need to delete your saved browsing history in your browser settings. Deleting here removes your local account data and deletes the Google Drive cloud file (<code class="bg-white px-1 rounded">medasia_cloud_state.json</code>) so old access is gone and new access must be obtained again.
+          </p>
+        </div>
+
+        <div class="pt-1 flex justify-end">
+          <button
+            type="button"
+            id="freeConfirmDeleteBtn"
+            onclick="executeFreeAccountDeletion()"
+            class="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#F31D11] hover:bg-red-700 text-white text-xs font-extrabold shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <i class="fa-solid fa-trash-can"></i>
+            <span>Delete Attached Gmail, Cloud File &amp; Local Account</span>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1769,6 +1868,119 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- VIEW 6: ACCOUNT DELETION WORKSPACE (MOBILE NO. + 4-DIGIT PIN)         -->
+  <!-- ===================================================================== -->
+  <section id="accountDeletionSectionView" class="hidden flex-1 max-w-2xl w-full mx-auto px-4 py-7 space-y-5">
+    <div>
+      <button
+        type="button"
+        onclick="showFrontHome()"
+        class="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-600 hover:text-slate-900 mb-1 cursor-pointer"
+      >
+        <i class="fa-solid fa-arrow-left"></i> Back to All Options
+      </button>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Account Deletion</h2>
+      <p class="text-xs text-slate-600 mt-0.5">
+        Verify your mobile number and 4-digit PIN to view your attached Gmail ID and delete saved cloud &amp; local access.
+      </p>
+    </div>
+
+    <div class="bg-white rounded-3xl border-2 border-slate-200 shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-rose-700 via-[#F31D11] to-slate-900 px-6 py-4 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-user-slash"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold">Verify Account to Delete</h3>
+            <p class="text-xs text-red-100">Removes Google Drive cloud file &amp; local account access</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="delMobileInput" class="block text-xs font-extrabold text-slate-800 mb-1">
+              Mobile Number (with Country Code) *
+            </label>
+            <input
+              type="tel"
+              id="delMobileInput"
+              oninput="refreshDeletionAccountPreview()"
+              placeholder="e.g., +91 98765 43210"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm font-semibold focus:outline-none focus:border-[#F31D11]"
+            />
+          </div>
+
+          <div>
+            <label for="delPinInput" class="block text-xs font-extrabold text-slate-800 mb-1">
+              4-Digit PIN *
+            </label>
+            <input
+              type="password"
+              id="delPinInput"
+              maxlength="4"
+              inputmode="numeric"
+              pattern="\d{4}"
+              oninput="refreshDeletionAccountPreview()"
+              placeholder="••••"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm font-mono tracking-[0.4em] text-center font-bold focus:outline-none focus:border-[#F31D11]"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            onclick="verifyAndInspectAccountForDeletion()"
+            class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition cursor-pointer"
+          >
+            <i class="fa-solid fa-magnifying-glass mr-1.5"></i>Check Attached Gmail
+          </button>
+          <span id="delLookupStatusText" class="text-xs font-semibold text-slate-500">Enter mobile number &amp; 4-digit PIN</span>
+        </div>
+
+        <!-- Attached Gmail Preview Card -->
+        <div id="delAttachedGmailCard" class="hidden bg-rose-50/70 border-2 border-rose-200 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">Attached Gmail Account</p>
+              <p id="delAttachedGmailDisplay" class="text-sm font-extrabold text-slate-900 mt-0.5">—</p>
+              <p id="delMatchedAccountMeta" class="text-xs text-slate-600 mt-0.5"></p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800 border border-rose-300">
+              Verified by PIN
+            </span>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs text-amber-950 leading-relaxed space-y-1">
+            <p class="font-extrabold">
+              <i class="fa-solid fa-triangle-exclamation text-amber-700 mr-1"></i>
+              Local Browser &amp; Cloud Deletion Notice
+            </p>
+            <p>
+              For local saving in your browser, you also need to delete your saved browsing history in your browser settings so old session traces are cleared. Deleting here removes your local account profile/records and deletes the Google Drive saved cloud file (<code class="bg-white px-1 rounded">medasia_cloud_state.json</code>) so old access is gone and new access must be obtained again.
+            </p>
+          </div>
+
+          <div class="pt-1 flex flex-wrap items-center justify-end gap-2">
+            <button
+              type="button"
+              id="confirmDeleteAccountBtn"
+              onclick="executeAccountAndCloudDeletion()"
+              class="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#F31D11] hover:bg-red-700 text-white text-xs font-extrabold shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <i class="fa-solid fa-trash-can"></i>
+              <span>Delete Attached Gmail, Cloud File &amp; Local Account</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
   <!-- CLINIC APPOINTMENT BOOKING MODAL (SPECIALIST OPD / ONLINE)            -->
   <!-- ===================================================================== -->
   <div id="appointmentModal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
@@ -2856,6 +3068,7 @@
       document.getElementById('pharmacySectionView').classList.add('hidden');
       document.getElementById('bloodSectionView').classList.add('hidden');
       document.getElementById('doctorRxWorkspace').classList.add('hidden');
+      document.getElementById('accountDeletionSectionView')?.classList.add('hidden');
       const stack = document.getElementById('headerMenuActionsStack');
       if (stack) {
         stack.classList.add('hidden');
@@ -2872,6 +3085,7 @@
       document.getElementById('pharmacySectionView').classList.add('hidden');
       document.getElementById('bloodSectionView').classList.add('hidden');
       document.getElementById('doctorRxWorkspace').classList.add('hidden');
+      document.getElementById('accountDeletionSectionView')?.classList.add('hidden');
       const stack = document.getElementById('headerMenuActionsStack');
       if (stack) {
         stack.classList.remove('hidden');
@@ -2903,6 +3117,9 @@
           renderRxSavedTabletsUI();
           renderRxClinicSelector();
         }
+      } else if (sectionKey === 'delete_account') {
+        document.getElementById('accountDeletionSectionView')?.classList.remove('hidden');
+        resetAccountDeletionForm();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -8284,6 +8501,385 @@
         closeConfirmModal();
       }
     });
+
+    let inspectedDeletionTarget = null;
+
+    function resetAccountDeletionForm() {
+      inspectedDeletionTarget = null;
+      const mEl = document.getElementById('delMobileInput');
+      const pEl = document.getElementById('delPinInput');
+      const stEl = document.getElementById('delLookupStatusText');
+      const card = document.getElementById('delAttachedGmailCard');
+      if (mEl) mEl.value = '';
+      if (pEl) pEl.value = '';
+      if (stEl) {
+        stEl.textContent = 'Enter mobile number & 4-digit PIN';
+        stEl.className = 'text-xs font-semibold text-slate-500';
+      }
+      if (card) card.classList.add('hidden');
+    }
+
+    function refreshDeletionAccountPreview() {
+      inspectedDeletionTarget = null;
+      document.getElementById('delAttachedGmailCard')?.classList.add('hidden');
+      const stEl = document.getElementById('delLookupStatusText');
+      if (stEl) {
+        stEl.textContent = 'Click "Check Attached Gmail" to verify your PIN';
+        stEl.className = 'text-xs font-semibold text-slate-500';
+      }
+    }
+
+    async function verifyAndInspectAccountForDeletion() {
+      loadPvProfiles();
+      loadRxDoctorProfiles();
+
+      const rawPhone = (document.getElementById('delMobileInput')?.value || '').trim();
+      const pinVal = (document.getElementById('delPinInput')?.value || '').trim();
+      const stEl = document.getElementById('delLookupStatusText');
+      const card = document.getElementById('delAttachedGmailCard');
+
+      const parsed = parseCountryCodePhone(rawPhone);
+      if (!parsed.valid) {
+        if (stEl) {
+          stEl.textContent = 'Enter mobile number with country code (e.g., +91 98765 43210).';
+          stEl.className = 'text-xs font-bold text-[#F31D11]';
+        }
+        return;
+      }
+      if (!/^\d{4}$/.test(pinVal)) {
+        if (stEl) {
+          stEl.textContent = 'Enter your 4-digit PIN.';
+          stEl.className = 'text-xs font-bold text-[#F31D11]';
+        }
+        return;
+      }
+
+      const pinHash = await hashPin(pinVal);
+      const pvMatch = pvProfiles.find((p) => normalizePhone(p.phone) === parsed.digits && p.pinHash === pinHash) || null;
+      const rxMatch = rxDoctorProfiles.find((d) => normalizePhone(d.phone) === parsed.digits && d.pinHash === pinHash) || null;
+
+      if (!pvMatch && !rxMatch) {
+        inspectedDeletionTarget = null;
+        if (card) card.classList.add('hidden');
+        if (stEl) {
+          stEl.textContent = 'No matching account found for that mobile number and 4-digit PIN.';
+          stEl.className = 'text-xs font-bold text-[#F31D11]';
+        }
+        return;
+      }
+
+      inspectedDeletionTarget = {
+        digits: parsed.digits,
+        formattedPhone: parsed.formatted,
+        pvProfile: pvMatch,
+        rxProfile: rxMatch,
+        attachedGmail: (pvMatch?.gmail || rxMatch?.gmail || getSavedGoogleDriveEmail() || '').trim(),
+      };
+
+      const mailText = inspectedDeletionTarget.attachedGmail || 'No Gmail attached yet';
+      const accountNames = [pvMatch?.name ? `Vault (${pvMatch.name})` : null, rxMatch?.name ? `Rx Pad (${rxMatch.name})` : null]
+        .filter(Boolean)
+        .join(' & ');
+
+      document.getElementById('delAttachedGmailDisplay').textContent = mailText;
+      document.getElementById('delMatchedAccountMeta').textContent = `User ID: ${parsed.formatted} • Matched: ${accountNames || 'Account'}`;
+      if (card) card.classList.remove('hidden');
+      if (stEl) {
+        stEl.textContent = 'Account verified. Review details below before deleting.';
+        stEl.className = 'text-xs font-bold text-[#0B9B2E]';
+      }
+    }
+
+    async function deleteGoogleDriveCloudFileIfPossible(targetEmail) {
+      const clientId = getSavedGoogleClientId();
+      if (!clientId || !window.google || !window.google.accounts || !window.google.accounts.oauth2) {
+        return { deletedRemote: false, reason: 'no_oauth_client' };
+      }
+
+      return new Promise((resolve) => {
+        try {
+          const tokenClient = window.google.accounts.oauth2.initTokenClient({
+            client_id: clientId,
+            scope: GDRIVE_SCOPE,
+            hint: targetEmail || undefined,
+            callback: async (tokenResp) => {
+              if (!tokenResp || !tokenResp.access_token) {
+                resolve({ deletedRemote: false, reason: 'token_denied' });
+                return;
+              }
+              try {
+                const q = encodeURIComponent(`name = '${GDRIVE_SINGLE_STATE_FILENAME}' and trashed = false`);
+                const listRes = await fetch(
+                  `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,name)`,
+                  { headers: { Authorization: `Bearer ${tokenResp.access_token}` } }
+                );
+                if (listRes.ok) {
+                  const listJson = await listRes.json();
+                  const files = Array.isArray(listJson.files) ? listJson.files : [];
+                  for (const f of files) {
+                    await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(f.id)}`, {
+                      method: 'DELETE',
+                      headers: { Authorization: `Bearer ${tokenResp.access_token}` },
+                    });
+                  }
+                }
+                resolve({ deletedRemote: true });
+              } catch (_) {
+                resolve({ deletedRemote: false, reason: 'api_error' });
+              }
+            },
+          });
+          tokenClient.requestAccessToken({ prompt: 'consent' });
+        } catch (_) {
+          resolve({ deletedRemote: false, reason: 'client_error' });
+        }
+      });
+    }
+
+    async function executeAccountAndCloudDeletion() {
+      if (!inspectedDeletionTarget) {
+        await verifyAndInspectAccountForDeletion();
+        if (!inspectedDeletionTarget) return;
+      }
+
+      const btn = document.getElementById('confirmDeleteAccountBtn');
+      const origHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>Deleting Cloud &amp; Local Data...</span>';
+      }
+
+      const { digits, pvProfile, rxProfile, attachedGmail } = inspectedDeletionTarget;
+
+      // Attempt to delete the Google Drive appDataFolder cloud file so old cloud data is gone
+      const driveResult = await deleteGoogleDriveCloudFileIfPossible(attachedGmail);
+
+      // Remove matching local profiles & records
+      loadPvProfiles();
+      loadRxDoctorProfiles();
+      loadLocalRecords();
+
+      const removedPvIds = new Set(pvProfiles.filter((p) => normalizePhone(p.phone) === digits || (pvProfile && p.id === pvProfile.id)).map((p) => p.id));
+      pvProfiles = pvProfiles.filter((p) => !removedPvIds.has(p.id));
+      savePvProfiles();
+
+      rxDoctorProfiles = rxDoctorProfiles.filter(
+        (d) => normalizePhone(d.phone) !== digits && !(rxProfile && d.id === rxProfile.id)
+      );
+      saveRxDoctorProfiles();
+
+      allRecords = allRecords.filter((r) => !removedPvIds.has(r.ownerId));
+      localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(allRecords));
+      filterRecordsForActivePvUser();
+
+      const activePvId = localStorage.getItem(STORAGE_KEYS.ACTIVE_PROFILE_ID);
+      if (activePvId && removedPvIds.has(activePvId)) {
+        localStorage.removeItem(STORAGE_KEYS.ACTIVE_PROFILE_ID);
+      }
+      const activeRxId = localStorage.getItem(RX_STORAGE_KEYS.ACTIVE_DOC_ID);
+      if (activeRxId && rxProfile && activeRxId === rxProfile.id) {
+        localStorage.removeItem(RX_STORAGE_KEYS.ACTIVE_DOC_ID);
+      }
+
+      const savedMail = getSavedGoogleDriveEmail();
+      if (!attachedGmail || savedMail.toLowerCase() === attachedGmail.toLowerCase()) {
+        localStorage.removeItem(GDRIVE_KEYS.EMAIL);
+        localStorage.removeItem(GDRIVE_KEYS.LAST_SYNC);
+      }
+      gdriveAccessToken = null;
+      gdriveTokenExpiry = 0;
+
+      if (isUnlocked && activePvProfile && removedPvIds.has(activePvProfile.id)) {
+        lockVault();
+      }
+      if (isRxUnlocked && activeRxDoctor && rxProfile && activeRxDoctor.id === rxProfile.id) {
+        lockRxPad();
+      }
+
+      updateHeaderOwnerDisplay();
+      updateGoogleDriveStatusUI();
+      renderRecords();
+
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+
+      resetAccountDeletionForm();
+      const cloudNote = driveResult.deletedRemote
+        ? 'Google Drive cloud file deleted.'
+        : 'Local account & sync link removed (sign in with your Gmail in Drive Setup if a cloud file remains).';
+      showToast(
+        `Account deleted! ${cloudNote} Remember to clear your saved browsing history in your browser.`,
+        'info'
+      );
+    }
+
+    let inspectedFreeDeletionTarget = null;
+
+    function resetFreeAccountDeletionForm() {
+      inspectedFreeDeletionTarget = null;
+      const mEl = document.getElementById('freeDelMobileInput');
+      const pEl = document.getElementById('freeDelPinInput');
+      const stEl = document.getElementById('freeDelLookupStatus');
+      const card = document.getElementById('freeDelAttachedCard');
+      if (mEl) mEl.value = '';
+      if (pEl) pEl.value = '';
+      if (stEl) {
+        stEl.textContent = 'Enter mobile number & 4-digit PIN';
+        stEl.className = 'text-xs font-semibold text-slate-500';
+      }
+      if (card) card.classList.add('hidden');
+    }
+
+    function refreshFreeDeletionPreview() {
+      inspectedFreeDeletionTarget = null;
+      document.getElementById('freeDelAttachedCard')?.classList.add('hidden');
+      const stEl = document.getElementById('freeDelLookupStatus');
+      if (stEl) {
+        stEl.textContent = 'Click "Check Attached Gmail" to verify your PIN';
+        stEl.className = 'text-xs font-semibold text-slate-500';
+      }
+    }
+
+    async function verifyAndInspectFreeAccountDeletion() {
+      loadPvProfiles();
+      loadRxDoctorProfiles();
+
+      const rawPhone = (document.getElementById('freeDelMobileInput')?.value || '').trim();
+      const pinVal = (document.getElementById('freeDelPinInput')?.value || '').trim();
+      const stEl = document.getElementById('freeDelLookupStatus');
+      const card = document.getElementById('freeDelAttachedCard');
+
+      const parsed = parseCountryCodePhone(rawPhone);
+      if (!parsed.valid) {
+        if (stEl) {
+          stEl.textContent = 'Enter mobile number with country code (e.g., +91 98765 43210).';
+          stEl.className = 'text-xs font-bold text-[#F31D11]';
+        }
+        return;
+      }
+      if (!/^\d{4}$/.test(pinVal)) {
+        if (stEl) {
+          stEl.textContent = 'Enter your 4-digit PIN.';
+          stEl.className = 'text-xs font-bold text-[#F31D11]';
+        }
+        return;
+      }
+
+      const pinHash = await hashPin(pinVal);
+      const pvMatch = pvProfiles.find((p) => normalizePhone(p.phone) === parsed.digits && p.pinHash === pinHash) || null;
+      const rxMatch = rxDoctorProfiles.find((d) => normalizePhone(d.phone) === parsed.digits && d.pinHash === pinHash) || null;
+
+      if (!pvMatch && !rxMatch) {
+        inspectedFreeDeletionTarget = null;
+        if (card) card.classList.add('hidden');
+        if (stEl) {
+          stEl.textContent = 'No matching account found for that mobile number and 4-digit PIN.';
+          stEl.className = 'text-xs font-bold text-[#F31D11]';
+        }
+        return;
+      }
+
+      inspectedFreeDeletionTarget = {
+        digits: parsed.digits,
+        formattedPhone: parsed.formatted,
+        pvProfile: pvMatch,
+        rxProfile: rxMatch,
+        attachedGmail: (pvMatch?.gmail || rxMatch?.gmail || getSavedGoogleDriveEmail() || '').trim(),
+      };
+
+      const mailText = inspectedFreeDeletionTarget.attachedGmail || 'No Gmail attached yet';
+      const accountNames = [pvMatch?.name ? `Vault (${pvMatch.name})` : null, rxMatch?.name ? `Rx Pad (${rxMatch.name})` : null]
+        .filter(Boolean)
+        .join(' & ');
+
+      document.getElementById('freeDelAttachedGmail').textContent = mailText;
+      document.getElementById('freeDelAccountMeta').textContent = `User ID: ${parsed.formatted} • Matched: ${accountNames || 'Account'}`;
+      if (card) card.classList.remove('hidden');
+      if (stEl) {
+        stEl.textContent = 'Account verified. Review details below before deleting.';
+        stEl.className = 'text-xs font-bold text-[#0B9B2E]';
+      }
+    }
+
+    async function executeFreeAccountDeletion() {
+      if (!inspectedFreeDeletionTarget) {
+        await verifyAndInspectFreeAccountDeletion();
+        if (!inspectedFreeDeletionTarget) return;
+      }
+
+      const btn = document.getElementById('freeConfirmDeleteBtn');
+      const origHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>Deleting Cloud &amp; Local Data...</span>';
+      }
+
+      const { digits, pvProfile, rxProfile, attachedGmail } = inspectedFreeDeletionTarget;
+      const driveResult = await deleteGoogleDriveCloudFileIfPossible(attachedGmail);
+
+      loadPvProfiles();
+      loadRxDoctorProfiles();
+      loadLocalRecords();
+
+      const removedPvIds = new Set(
+        pvProfiles.filter((p) => normalizePhone(p.phone) === digits || (pvProfile && p.id === pvProfile.id)).map((p) => p.id)
+      );
+      pvProfiles = pvProfiles.filter((p) => !removedPvIds.has(p.id));
+      savePvProfiles();
+
+      rxDoctorProfiles = rxDoctorProfiles.filter(
+        (d) => normalizePhone(d.phone) !== digits && !(rxProfile && d.id === rxProfile.id)
+      );
+      saveRxDoctorProfiles();
+
+      allRecords = allRecords.filter((r) => !removedPvIds.has(r.ownerId));
+      localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(allRecords));
+      filterRecordsForActivePvUser();
+
+      const activePvId = localStorage.getItem(STORAGE_KEYS.ACTIVE_PROFILE_ID);
+      if (activePvId && removedPvIds.has(activePvId)) {
+        localStorage.removeItem(STORAGE_KEYS.ACTIVE_PROFILE_ID);
+      }
+      const activeRxId = localStorage.getItem(RX_STORAGE_KEYS.ACTIVE_DOC_ID);
+      if (activeRxId && rxProfile && activeRxId === rxProfile.id) {
+        localStorage.removeItem(RX_STORAGE_KEYS.ACTIVE_DOC_ID);
+      }
+
+      const savedMail = getSavedGoogleDriveEmail();
+      if (!attachedGmail || savedMail.toLowerCase() === attachedGmail.toLowerCase()) {
+        localStorage.removeItem(GDRIVE_KEYS.EMAIL);
+        localStorage.removeItem(GDRIVE_KEYS.LAST_SYNC);
+      }
+      gdriveAccessToken = null;
+      gdriveTokenExpiry = 0;
+
+      if (isUnlocked && activePvProfile && removedPvIds.has(activePvProfile.id)) {
+        lockVault();
+      }
+      if (isRxUnlocked && activeRxDoctor && rxProfile && activeRxDoctor.id === rxProfile.id) {
+        lockRxPad();
+      }
+
+      updateHeaderOwnerDisplay();
+      updateGoogleDriveStatusUI();
+      renderRecords();
+
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+
+      resetFreeAccountDeletionForm();
+      const cloudNote = driveResult.deletedRemote
+        ? 'Google Drive cloud file deleted.'
+        : 'Local account & sync link removed (sign in with your Gmail in Drive Setup if a cloud file remains).';
+      showToast(
+        `Account deleted! ${cloudNote} Remember to clear your saved browsing history in your browser.`,
+        'info'
+      );
+    }
 
     (function initApp() {
       const todayStr = new Date().toISOString().split('T')[0];
