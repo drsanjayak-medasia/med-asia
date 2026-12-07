@@ -5101,92 +5101,188 @@
       }
     }
 
-    const GEMINI_AUTOFILL_KEY_STORAGE = 'medasia_gemini_autofill_api_key_v1';
-    const GEMINI_AUTOFILL_MODEL_STORAGE = 'medasia_gemini_autofill_model_v1';
+    const TESSERACT_CDN_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    let tesseractScriptPromise = null;
 
-    function getGeminiAutofillApiKey() {
-      const saved = (localStorage.getItem(GEMINI_AUTOFILL_KEY_STORAGE) || '').trim();
-      if (saved) return saved;
-      const entered = window.prompt(
-        'Enter your Google AI Studio Gemini API key once to enable prescription/record autofill (saved locally in this browser):'
-      );
-      if (entered && entered.trim()) {
-        const cleanKey = entered.trim();
-        localStorage.setItem(GEMINI_AUTOFILL_KEY_STORAGE, cleanKey);
-        return cleanKey;
+    function loadTesseractScript() {
+      if (window.Tesseract && typeof window.Tesseract.recognize === 'function') {
+        return Promise.resolve(window.Tesseract);
       }
-      return '';
+      if (tesseractScriptPromise) return tesseractScriptPromise;
+      tesseractScriptPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = TESSERACT_CDN_URL;
+        script.async = true;
+        script.onload = () => {
+          if (window.Tesseract) resolve(window.Tesseract);
+          else reject(new Error('OCR engine unavailable'));
+        };
+        script.onerror = () => {
+          tesseractScriptPromise = null;
+          reject(new Error('Failed to load OCR engine'));
+        };
+        document.head.appendChild(script);
+      });
+      return tesseractScriptPromise;
     }
 
-    function getGeminiAutofillModel() {
-      return (localStorage.getItem(GEMINI_AUTOFILL_MODEL_STORAGE) || 'gemini-2.5-flash').trim() || 'gemini-2.5-flash';
+    async function renderPdfPagesToCanvases(base64Data, maxPages = 3) {
+      const canvases = [];
+      if (!window.pdfjsLib) {
+        await new Promise((resolve) => {
+          const s = document.createElement('script');
+          s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = resolve;
+          document.head.appendChild(s);
+        });
+      }
+      if (!window.pdfjsLib) return canvases;
+      try {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        const raw = atob(base64Data);
+        const bytes = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+        const doc = await window.pdfjsLib.getDocument({ data: bytes }).promise;
+        const count = Math.min(doc.numPages || 1, maxPages);
+        for (let p = 1; p <= count; p++) {
+          const page = await doc.getPage(p);
+          const viewport = page.getViewport({ scale: 1.8 });
+          const canvas = document.createElement('canvas');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+          canvases.push(canvas);
+        }
+      } catch (_) {}
+      return canvases;
+    }
+
+    function parseOcrTextToRecord(rawText) {
+      const text = String(rawText || '').replace(/\r/g, '');
+      const lines = text
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean);
+
+      const result = {
+        patientName: '',
+        patientPhone: '',
+        ageGender: '',
+        heightCm: '',
+        weightKg: '',
+        diagnosis: '',
+        currentTablets: [],
+        pastTablets: [],
+        currentDoctorsList: '',
+        opinionDoctorsList: '',
+        visitDate: '',
+        visitTime: '',
+        upcomingTests: '',
+        appointmentStatus: 'Scheduled',
+      };
+
+      // Patient Name
+      const nameMatch = text.match(/(?:patient\s*name|name|pt\.?)\s*[:\-]\s*([A-Za-z][A-Za-z .'-]{1,45})/i);
+      if (nameMatch) {
+        result.patientName = nameMatch[1].replace(/\s+(?:age|sex|gender|phone|mobile|ph|date).*$/i, '').trim();
+      }
+
+      // Phone Number
+      const phoneMatch = text.match(/(?:phone|mobile|mob|ph|tel|contact)?\s*[:\-]?\s*(\+?\d[\d\s\-]{8,15}\d)/i);
+      if (phoneMatch) {
+        result.patientPhone = phoneMatch[1].trim();
+      }
+
+      // Age / Gender
+      const ageSexMatch = text.match(/(\d{1,3})\s*(?:yrs?|y|years?)?\s*[/,|\-]\s*(male|female|m|f|other)/i);
+      if (ageSexMatch) {
+        const g = ageSexMatch[2].toUpperCase().startsWith('F') ? 'F' : ageSexMatch[2].toUpperCase().startsWith('M') ? 'M' : ageSexMatch[2];
+        result.ageGender = `${ageSexMatch[1]} / ${g}`;
+      } else {
+        const ageOnly = text.match(/(?:age)\s*[:\-]?\s*(\d{1,3})/i);
+        if (ageOnly) result.ageGender = ageOnly[1];
+      }
+
+      // Height & Weight
+      const heightMatch = text.match(/(?:height|ht)\s*[:\-]?\s*(\d{2,3}(?:\.\d)?)\s*(?:cm)?/i);
+      if (heightMatch) result.heightCm = heightMatch[1];
+
+      const weightMatch = text.match(/(?:weight|wt)\s*[:\-]?\s*(\d{1,3}(?:\.\d)?)\s*(?:kg)?/i);
+      if (weightMatch) result.weightKg = weightMatch[1];
+
+      // Diagnosis / Complaints
+      const diagMatch = text.match(/(?:diagnosis|dx|impression|assessment|c\/o|complaints?)\s*[:\-]\s*([^\n]+)/i);
+      if (diagMatch) result.diagnosis = diagMatch[1].trim();
+
+      // Doctors
+      const docMatches = Array.from(text.matchAll(/\b(dr\.?\s+[A-Za-z][A-Za-z .'-]{1,35})/gi)).map((m) => m[1].trim());
+      if (docMatches.length > 0) {
+        result.currentDoctorsList = Array.from(new Set(docMatches)).join(', ');
+      }
+
+      // Follow-up / Visit Date (YYYY-MM-DD or DD/MM/YYYY)
+      const isoDateMatch = text.match(/(\d{4}-\d{2}-\d{2})/);
+      if (isoDateMatch) {
+        result.visitDate = isoDateMatch[1];
+      } else {
+        const dmyMatch = text.match(/(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);
+        if (dmyMatch) {
+          const dd = dmyMatch[1].padStart(2, '0');
+          const mm = dmyMatch[2].padStart(2, '0');
+          result.visitDate = `${dmyMatch[3]}-${mm}-${dd}`;
+        }
+      }
+
+      // Time (HH:MM)
+      const timeMatch = text.match(/\b(\d{1,2}:\d{2})(?:\s*(?:AM|PM))?\b/i);
+      if (timeMatch) {
+        let [hh, min] = timeMatch[1].split(':');
+        let hNum = parseInt(hh, 10);
+        if (/PM/i.test(timeMatch[0]) && hNum < 12) hNum += 12;
+        if (/AM/i.test(timeMatch[0]) && hNum === 12) hNum = 0;
+        result.visitTime = `${String(hNum).padStart(2, '0')}:${min}`;
+      }
+
+      // Tablets / Medicines lines
+      const medPattern = /(?:tab\.?|cap\.?|syp\.?|inj\.?|tablet|capsule)?\s*([A-Za-z][A-Za-z0-9\s-]{1,30}?)\s*(\d+(?:\.\d+)?\s*(?:mg|mcg|g|ml))?(?:\s*[,\-\s]+(\d-\d-\d|OD|BD|TDS|SOS|once\s+daily|twice\s+daily))?/i;
+      lines.forEach((line) => {
+        if (/\b(tab|cap|mg|mcg|1-0-1|1-1-1|0-0-1|1-0-0|OD|BD|TDS)\b/i.test(line)) {
+          const m = line.match(medPattern);
+          const medName = (m && m[1] ? m[1] : line).replace(/^(?:tab\.?|cap\.?|syp\.?)\s*/i, '').trim();
+          if (medName.length >= 2 && result.currentTablets.length < 15) {
+            result.currentTablets.push({
+              name: medName,
+              dosage: m && m[2] ? m[2].trim() : '',
+              frequency: m && m[3] ? m[3].trim() : '',
+              notes: line.length <= 80 ? line : '',
+            });
+          }
+        }
+      });
+
+      return result;
     }
 
     async function extractRecordWithGemini(base64Data, mimeType) {
-      const apiKey = getGeminiAutofillApiKey();
-      const modelName = getGeminiAutofillModel();
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const TesseractLib = await loadTesseractScript();
+      let combinedText = '';
 
-      const prompt = `Extract structured patient record fields from this prescription, clinic slip, or medical summary image/PDF.
-If any field is unclear or not present, leave it as an empty string "" or empty array [].
-For ageGender format like "34 / M" or "29 / F" if available.
-For visitDate format as YYYY-MM-DD if a follow-up/next appointment date is mentioned.
-For visitTime format as HH:MM (24-hour) if mentioned.
-Separate currently prescribed tablets/medications into currentTablets (array of {name, dosage, frequency, notes}) and past/stopped tablets into pastTablets (array of {name, dosage, stoppedInfo}).
-Return ONLY valid JSON matching this structure:
-{
-  "patientName": "",
-  "patientPhone": "",
-  "ageGender": "",
-  "heightCm": "",
-  "weightKg": "",
-  "diagnosis": "",
-  "currentTablets": [{"name": "", "dosage": "", "frequency": "", "notes": ""}],
-  "pastTablets": [{"name": "", "dosage": "", "stoppedInfo": ""}],
-  "currentDoctorsList": "",
-  "opinionDoctorsList": "",
-  "visitDate": "",
-  "visitTime": "",
-  "upcomingTests": "",
-  "appointmentStatus": "Scheduled"
-}`;
-
-      if (!apiKey) {
-        throw new Error('Gemini API key not provided');
-      }
-
-      const response = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [
-            {
-              parts: [
-                { text: prompt },
-                { inline_data: { mime_type: mimeType, data: base64Data } },
-              ],
-            },
-          ],
-          generationConfig: {
-            temperature: 0.1,
-            responseMimeType: 'application/json',
-          },
-        }),
-      });
-
-      if (!response.ok) {
-        const errPayload = await response.json().catch(() => ({}));
-        const apiMessage = errPayload?.error?.message || `HTTP ${response.status}`;
-        if (response.status === 400 || response.status === 401 || response.status === 403) {
-          localStorage.removeItem(GEMINI_AUTOFILL_KEY_STORAGE);
+      if (mimeType === 'application/pdf') {
+        const canvases = await renderPdfPagesToCanvases(base64Data, 3);
+        for (const cnv of canvases) {
+          const { data } = await TesseractLib.recognize(cnv, 'eng');
+          if (data && data.text) combinedText += '\n' + data.text;
         }
-        throw new Error(apiMessage);
+      } else {
+        const dataUrl = `data:${mimeType};base64,${base64Data}`;
+        const { data } = await TesseractLib.recognize(dataUrl, 'eng');
+        combinedText = data && data.text ? data.text : '';
       }
 
-      const data = await response.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-      return JSON.parse(cleaned);
+      return parseOcrTextToRecord(combinedText);
     }
 
     function applyExtractedRecordToForm(ext = {}) {
