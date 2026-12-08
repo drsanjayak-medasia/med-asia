@@ -908,7 +908,7 @@
                 class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <i class="fa-solid fa-paper-plane text-emerald-700"></i>
-                <span>Send to Patient Gmail</span>
+                <span>Send to Any Vault Cloud</span>
               </button>
 
               <div class="flex items-center gap-1.5">
@@ -1597,7 +1597,7 @@
             class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer"
           >
             <i class="fa-solid fa-shield-halved"></i>
-            <span>Send to your/others patient/clinic vault cloud</span>
+            <span>Send to Any Vault Cloud</span>
           </button>
 
           <button
@@ -1670,14 +1670,23 @@
               />
             </div>
 
-            <div class="sm:text-right shrink-0">
+            <div class="sm:text-right shrink-0 space-y-1">
               <div id="rxSheetDoctorName" class="text-sm font-extrabold text-slate-900">Dr. Name</div>
               <input
                 type="text"
                 id="rxDoctorQualInput"
-                placeholder="Qualification / Reg. No. (optional)"
-                class="mt-1 px-2.5 py-1 text-xs bg-white border border-slate-200 rounded-lg sm:text-right focus:outline-none focus:border-indigo-500"
+                placeholder="Qualification (optional)"
+                class="px-2.5 py-1 text-xs bg-white border border-slate-200 rounded-lg sm:text-right focus:outline-none focus:border-indigo-500"
               />
+              <div>
+                <input
+                  type="text"
+                  id="rxDoctorRegNoInput"
+                  oninput="saveActiveDoctorRegNo(this.value)"
+                  placeholder="Reg. No. (saved for doctor)"
+                  class="px-2.5 py-1 text-xs font-semibold text-indigo-900 bg-indigo-50/70 border border-indigo-200 rounded-lg sm:text-right focus:outline-none focus:border-indigo-500"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -3001,7 +3010,7 @@
       <div class="px-6 py-4 bg-gradient-to-r from-teal-700 to-emerald-600 text-white flex items-center justify-between">
         <div class="flex items-center gap-2">
           <i class="fa-solid fa-paper-plane"></i>
-          <h3 class="font-bold text-sm">Send Patient Record to Patient Vault</h3>
+          <h3 class="font-bold text-sm">Send to Any Vault Cloud</h3>
         </div>
         <button type="button" onclick="closeSendRecordToGmailModal()" class="text-white/80 hover:text-white cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
@@ -3022,7 +3031,7 @@
 
         <div>
           <label for="sendRecTargetGmailInput" class="block text-xs font-bold text-slate-700 mb-1">
-            Patient Gmail ID *
+            Target Vault Mail ID *
           </label>
           <input
             type="email"
@@ -3048,7 +3057,7 @@
             type="submit"
             class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold shadow-xs cursor-pointer"
           >
-            Send to Patient Vault
+            Send to Any Vault Cloud
           </button>
         </div>
       </form>
@@ -7206,6 +7215,8 @@
       document.getElementById('rxLockScreen').classList.add('hidden');
       document.getElementById('rxPadShell').classList.remove('hidden');
       document.getElementById('rxSheetDoctorName').textContent = activeRxDoctor?.name || 'Dr. Consultant';
+      const regInput = document.getElementById('rxDoctorRegNoInput');
+      if (regInput) regInput.value = activeRxDoctor?.regNo || '';
       const footerDocEl = document.getElementById('rxFooterDoctorNamePreview');
       if (footerDocEl) footerDocEl.textContent = activeRxDoctor?.name || 'Dr. Consultant';
       const liveQrEl = document.getElementById('rxPadLiveFooterQr');
@@ -7219,6 +7230,14 @@
       renderRxClinicSelector();
       renderRxMedicines();
       renderRxSavedTabletsUI();
+    }
+
+    function saveActiveDoctorRegNo(val) {
+      const cleanReg = String(val || '').trim();
+      if (activeRxDoctor) {
+        activeRxDoctor.regNo = cleanReg;
+        saveRxDoctorProfiles();
+      }
     }
 
     function lockRxPad() {
@@ -7410,11 +7429,17 @@
       const clinicAddress = (document.getElementById('rxClinicAddressInput')?.value || '').trim();
       saveLastUsedClinic(clinicName, clinicAddress);
 
+      const regNoVal = (document.getElementById('rxDoctorRegNoInput')?.value || activeRxDoctor?.regNo || '').trim();
+      if (regNoVal && activeRxDoctor) {
+        activeRxDoctor.regNo = regNoVal;
+        saveRxDoctorProfiles();
+      }
       return {
         clinicName,
         clinicAddress,
         doctorName: activeRxDoctor?.name || 'Dr. Consultant',
         doctorQual: document.getElementById('rxDoctorQualInput').value.trim(),
+        doctorRegNo: regNoVal,
         patientName: document.getElementById('rxPatientName').value.trim(),
         patientPhone: document.getElementById('rxPatientPhone').value.trim(),
         ageSex: document.getElementById('rxPatientAgeSex').value.trim(),
