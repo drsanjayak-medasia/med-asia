@@ -824,39 +824,7 @@
           </div>
         </div>
 
-        <!-- Sync to Your Google Drive Quick Bar (Patient/Clinic Vault) -->
-        <div class="max-w-6xl mx-auto mt-2.5 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
-            <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5 shrink-0">
-              <i class="fa-brands fa-google-drive text-emerald-600 text-sm"></i>
-              <span>Your Google Drive:</span>
-            </span>
-            <input
-              type="email"
-              id="pvGmailInput"
-              oninput="syncGmailInputValues(this.value)"
-              placeholder="Enter your Gmail ID (e.g. name@gmail.com)"
-              class="flex-1 min-w-[200px] max-w-xs px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs font-medium focus:outline-none focus:border-emerald-600"
-            />
-            <button
-              type="button"
-              onclick="triggerGoogleDrivePopupSync('vault')"
-              class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5 cursor-pointer shrink-0"
-            >
-              <i class="fa-brands fa-google"></i>
-              <span>Sync to Your Google Drive</span>
-            </button>
-            <button
-              type="button"
-              onclick="openGoogleDriveConfigModal()"
-              class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-[11px] font-semibold transition cursor-pointer shrink-0"
-              title="Set Google OAuth Client ID or pull from Drive"
-            >
-              <i class="fa-solid fa-gear"></i> Drive Setup
-            </button>
-          </div>
-          <span id="pvDriveStatusText" class="text-[11px] font-semibold text-slate-500">Not synced to Google Drive yet</span>
-        </div>
+
       </div>
 
       <!-- Patient/Clinic Vault Main Content -->
@@ -933,6 +901,14 @@
               >
                 <i class="fa-solid fa-plus"></i>
                 <span>New Patient Record</span>
+              </button>
+              <button
+                type="button"
+                onclick="openSendRecordToGmailModal()"
+                class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <i class="fa-solid fa-paper-plane text-emerald-700"></i>
+                <span>Send to Patient Gmail</span>
               </button>
 
               <div class="flex items-center gap-1.5">
@@ -1621,7 +1597,7 @@
             class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer"
           >
             <i class="fa-solid fa-shield-halved"></i>
-            <span>Save to Patient/Clinic Vault</span>
+            <span>Send to your/others patient/clinic vault cloud</span>
           </button>
 
           <button
@@ -1634,39 +1610,7 @@
           </button>
         </div>
 
-        <!-- Sync to Your Google Drive Quick Bar (Doctor Rx Pad) -->
-        <div class="w-full pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
-            <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5 shrink-0">
-              <i class="fa-brands fa-google-drive text-indigo-600 text-sm"></i>
-              <span>Sync Rx &amp; Vault to Your Google Drive:</span>
-            </span>
-            <input
-              type="email"
-              id="rxGmailInput"
-              oninput="syncGmailInputValues(this.value)"
-              placeholder="Enter your Gmail ID (e.g. doctor@gmail.com)"
-              class="flex-1 min-w-[200px] max-w-xs px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs font-medium focus:outline-none focus:border-indigo-600"
-            />
-            <button
-              type="button"
-              onclick="triggerGoogleDrivePopupSync('rxpad')"
-              class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5 cursor-pointer shrink-0"
-            >
-              <i class="fa-brands fa-google"></i>
-              <span>Sync to Your Google Drive</span>
-            </button>
-            <button
-              type="button"
-              onclick="openGoogleDriveConfigModal()"
-              class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-[11px] font-semibold transition cursor-pointer shrink-0"
-              title="Configure Google OAuth Client ID or pull from Drive"
-            >
-              <i class="fa-solid fa-gear"></i> Drive Setup
-            </button>
-          </div>
-          <span id="rxDriveStatusText" class="text-[11px] font-semibold text-slate-500">Not synced to Google Drive yet</span>
-        </div>
+
       </div>
 
       <!-- Clean Clinical Prescription Sheet -->
@@ -2410,14 +2354,24 @@
           </div>
         </div>
 
-        <!-- 3. Current Tablets -->
+        <!-- Any Allergies -->
+        <div class="bg-slate-50/80 p-4 rounded-2xl border border-slate-200/80 space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-rose-800 flex items-center gap-1.5">
+            <i class="fa-solid fa-triangle-exclamation text-rose-600"></i> Any Allergies
+          </h3>
+          <div>
+            <input type="text" id="anyAllergies" placeholder="" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600 text-sm" />
+          </div>
+        </div>
+
+        <!-- 3. Current Tablet/Injection/Vaccination -->
         <div class="bg-slate-50/80 p-4 rounded-2xl border border-slate-200/80 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-bold uppercase tracking-wider text-teal-800 flex items-center gap-1.5">
-              <i class="fa-solid fa-pills"></i> 3. Current Tablets
+              <i class="fa-solid fa-pills"></i> 3. Current Tablet/Injection/Vaccination
             </h3>
             <button type="button" onclick="addDraftCurrentTablet()" class="px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition flex items-center gap-1 cursor-pointer">
-              <i class="fa-solid fa-plus"></i> Add Tablet
+              <i class="fa-solid fa-plus"></i> Add Entry
             </button>
           </div>
           <div id="draftCurrentTabletsList" class="space-y-2"></div>
@@ -2950,7 +2904,7 @@
       <div class="px-6 py-4 bg-gradient-to-r from-teal-700 to-indigo-700 text-white flex items-center justify-between">
         <div class="flex items-center gap-2">
           <i class="fa-solid fa-envelope-circle-check"></i>
-          <h3 class="font-bold text-sm">Save Prescription to Vault</h3>
+          <h3 class="font-bold text-sm">Send to your/others patient/clinic vault cloud</h3>
         </div>
         <button type="button" onclick="closeRxSaveMailModal()" class="text-white/80 hover:text-white cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
@@ -3038,6 +2992,66 @@
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL 12: SEND PATIENT RECORD TO PATIENT VAULT BY TYPING GMAIL ID -->
+  <div id="sendRecordToGmailModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-gradient-to-r from-teal-700 to-emerald-600 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-paper-plane"></i>
+          <h3 class="font-bold text-sm">Send Patient Record to Patient Vault</h3>
+        </div>
+        <button type="button" onclick="closeSendRecordToGmailModal()" class="text-white/80 hover:text-white cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="confirmSendRecordToPatientGmail(event)" class="p-6 space-y-4">
+        <div>
+          <label for="sendRecSelect" class="block text-xs font-bold text-slate-700 mb-1">
+            Select Patient Record *
+          </label>
+          <select
+            id="sendRecSelect"
+            required
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-teal-600"
+          ></select>
+        </div>
+
+        <div>
+          <label for="sendRecTargetGmailInput" class="block text-xs font-bold text-slate-700 mb-1">
+            Patient Gmail ID *
+          </label>
+          <input
+            type="email"
+            id="sendRecTargetGmailInput"
+            required
+            placeholder="e.g., patient.name@gmail.com"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs font-semibold focus:outline-none focus:border-teal-600"
+          />
+          <p class="text-[10px] text-slate-500 mt-1">
+            Tags this record with the patient&apos;s Gmail ID so when they open the vault with that Gmail ID, they are prompted to accept it into their vault.
+          </p>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button
+            type="button"
+            onclick="closeSendRecordToGmailModal()"
+            class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold shadow-xs cursor-pointer"
+          >
+            Send to Patient Vault
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -4160,7 +4174,7 @@
       LAST_SYNC: 'pv_last_sync_v1',
     };
 
-    const DEFAULT_SUBFOLDERS = ['Prescriptions', 'Lab Reports', 'Scans & X-Rays', 'Discharge & Referrals', 'General'];
+    const DEFAULT_SUBFOLDERS = ['Prescriptions', 'Lab Reports', 'Scans & X-Rays', 'Discharge & Referrals', 'Vaccination Schedule', 'General'];
 
     let allRecords = [];
     let records = [];
@@ -4773,6 +4787,89 @@
 
     let pendingIncomingMailRecordId = null;
 
+    function openSendRecordToGmailModal(preselectedRecordId = null) {
+      const sel = document.getElementById('sendRecSelect');
+      const mailInput = document.getElementById('sendRecTargetGmailInput');
+      if (!sel || !mailInput) return;
+
+      const sourceList = records.length > 0 ? records : allRecords;
+      if (!sourceList || sourceList.length === 0) {
+        showToast('No patient record available to send.', 'error');
+        return;
+      }
+
+      sel.innerHTML = sourceList
+        .map(
+          (r) =>
+            `<option value="${escapeHtml(r.id)}" ${preselectedRecordId && r.id === preselectedRecordId ? 'selected' : ''}>${escapeHtml(
+              r.patientName || 'Unnamed Patient'
+            )}${r.patientPhone ? ` (${escapeHtml(r.patientPhone)})` : ''}</option>`
+        )
+        .join('');
+
+      const activeRec = sourceList.find((r) => r.id === (preselectedRecordId || sel.value)) || sourceList[0];
+      mailInput.value = activeRec?.patientMailId || '';
+      document.getElementById('sendRecordToGmailModal')?.classList.remove('hidden');
+      mailInput.focus();
+    }
+
+    function closeSendRecordToGmailModal() {
+      document.getElementById('sendRecordToGmailModal')?.classList.add('hidden');
+    }
+
+    function confirmSendRecordToPatientGmail(event) {
+      if (event) event.preventDefault();
+      const sel = document.getElementById('sendRecSelect');
+      const mailInput = document.getElementById('sendRecTargetGmailInput');
+      const recId = (sel?.value || '').trim();
+      const targetGmail = (mailInput?.value || '').trim().toLowerCase();
+
+      if (!recId) {
+        showToast('Please select a patient record.', 'error');
+        return;
+      }
+      if (!targetGmail || !targetGmail.includes('@')) {
+        showToast('Please enter a valid patient Gmail ID.', 'error');
+        mailInput?.focus();
+        return;
+      }
+
+      loadLocalRecords();
+      const idx = allRecords.findIndex((r) => r.id === recId);
+      if (idx === -1) {
+        showToast('Selected patient record could not be found.', 'error');
+        return;
+      }
+
+      const orig = allRecords[idx];
+      const mailBucketId = 'mail_' + targetGmail.replace(/[^a-z0-9]/g, '_');
+
+      if (orig.ownerId && orig.ownerId !== mailBucketId) {
+        const incomingCopy = {
+          ...JSON.parse(JSON.stringify(orig)),
+          id: 'rec_mail_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+          ownerId: mailBucketId,
+          patientMailId: targetGmail,
+          updatedAt: new Date().toISOString(),
+        };
+        allRecords.unshift(incomingCopy);
+      } else {
+        allRecords[idx] = {
+          ...orig,
+          ownerId: mailBucketId,
+          patientMailId: targetGmail,
+          updatedAt: new Date().toISOString(),
+        };
+      }
+
+      localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(allRecords));
+      filterRecordsForActivePvUser();
+      renderRecords();
+      updateStorageUsageDisplay();
+      closeSendRecordToGmailModal();
+      showToast(`Sent patient record for ${orig.patientName} to ${targetGmail}'s vault!`, 'success');
+    }
+
     function checkAndPromptIncomingMailRecord() {
       const currentMail = (
         activePvProfile?.gmail ||
@@ -5096,7 +5193,7 @@
     }
 
     function addDraftCurrentTablet() {
-      draftCurrentTablets.push({ name: '', dosage: '', frequency: '', notes: '' });
+      draftCurrentTablets.push({ name: '', dosage: '', frequency: '', numDays: '', startDate: '', notes: '' });
       renderDraftTablets();
     }
 
@@ -5132,17 +5229,18 @@
       const pastContainer = document.getElementById('draftPastTabletsList');
 
       if (draftCurrentTablets.length === 0) {
-        curContainer.innerHTML = '<p class="text-xs text-slate-400 italic">No active tablets added yet. Click "+ Add Tablet" above.</p>';
+        curContainer.innerHTML = '<p class="text-xs text-slate-400 italic">No active tablet/injection/vaccination added yet. Click "+ Add Entry" above.</p>';
       } else {
         curContainer.innerHTML = draftCurrentTablets
           .map(
             (t, idx) => `
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white p-2.5 rounded-xl border border-slate-200 items-center">
-              <input type="text" placeholder="Tablet Name *" value="${escapeHtml(t.name)}" oninput="draftCurrentTablets[${idx}].name = this.value" class="sm:col-span-4 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold" />
+              <input type="text" placeholder="Tablet / Injection / Vaccination *" value="${escapeHtml(t.name)}" oninput="draftCurrentTablets[${idx}].name = this.value" class="sm:col-span-3 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold" />
               <input type="text" placeholder="Dosage (e.g. 500mg)" value="${escapeHtml(t.dosage)}" oninput="draftCurrentTablets[${idx}].dosage = this.value" class="sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
-              <input type="text" placeholder="Timing (e.g. 1-0-1)" value="${escapeHtml(t.frequency)}" oninput="draftCurrentTablets[${idx}].frequency = this.value" class="sm:col-span-3 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+              <input type="text" placeholder="Timing (1-0-1)" value="${escapeHtml(t.frequency)}" oninput="draftCurrentTablets[${idx}].frequency = this.value" class="sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+              <input type="text" placeholder="No. of Days" value="${escapeHtml(t.numDays || '')}" oninput="draftCurrentTablets[${idx}].numDays = this.value" class="sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
               <div class="sm:col-span-3 flex items-center gap-1">
-                <input type="text" placeholder="Notes" value="${escapeHtml(t.notes)}" oninput="draftCurrentTablets[${idx}].notes = this.value" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                <input type="date" title="Starting / Given Date" value="${escapeHtml(t.startDate || '')}" oninput="draftCurrentTablets[${idx}].startDate = this.value" class="flex-1 min-w-0 px-2 py-1.5 rounded-lg border border-slate-300 text-xs" />
                 <button type="button" onclick="moveDraftTabletToPast(${idx})" title="Move to Past/Stopped" class="px-2 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-semibold shrink-0">Stop</button>
                 <button type="button" onclick="removeDraftCurrentTablet(${idx})" title="Remove" class="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 text-xs shrink-0"><i class="fa-solid fa-xmark"></i></button>
               </div>
@@ -5734,6 +5832,7 @@
         document.getElementById('heightCm').value = rec.heightCm || '';
         document.getElementById('weightKg').value = rec.weightKg || '';
         document.getElementById('diagnosis').value = rec.diagnosis || '';
+        document.getElementById('anyAllergies').value = rec.anyAllergies || '';
         document.getElementById('currentDoctorsList').value = rec.currentDoctorsList || '';
         document.getElementById('opinionDoctorsList').value = rec.opinionDoctorsList || '';
         document.getElementById('visitDate').value = rec.visitDate || '';
@@ -5743,7 +5842,7 @@
 
         draftCurrentTablets = Array.isArray(rec.currentTablets) ? JSON.parse(JSON.stringify(rec.currentTablets)) : [];
         draftPastTablets = Array.isArray(rec.pastTablets) ? JSON.parse(JSON.stringify(rec.pastTablets)) : [];
-        draftSubfolders = Array.isArray(rec.subfolders) && rec.subfolders.length ? [...rec.subfolders] : [...DEFAULT_SUBFOLDERS];
+        draftSubfolders = Array.from(new Set([...(Array.isArray(rec.subfolders) ? rec.subfolders : []), ...DEFAULT_SUBFOLDERS]));
         draftAttachments = Array.isArray(rec.images) ? JSON.parse(JSON.stringify(rec.images)) : [];
       } else {
         document.getElementById('recordModalTitle').textContent = 'New Patient Record';
@@ -5787,6 +5886,8 @@
           name: String(t.name).trim(),
           dosage: String(t.dosage || '').trim(),
           frequency: String(t.frequency || '').trim(),
+          numDays: String(t.numDays || '').trim(),
+          startDate: String(t.startDate || '').trim(),
           notes: String(t.notes || '').trim(),
         }));
 
@@ -5807,6 +5908,7 @@
         heightCm: document.getElementById('heightCm').value.trim(),
         weightKg: document.getElementById('weightKg').value.trim(),
         diagnosis: document.getElementById('diagnosis').value.trim(),
+        anyAllergies: document.getElementById('anyAllergies').value.trim(),
         currentTablets: cleanCurrent,
         pastTablets: cleanPast,
         currentDoctorsList: document.getElementById('currentDoctorsList').value.trim(),
@@ -5929,7 +6031,7 @@
       const body = document.getElementById('patientDetailBody');
       if (!body) return;
 
-      const folders = Array.isArray(rec.subfolders) && rec.subfolders.length ? rec.subfolders : [...DEFAULT_SUBFOLDERS];
+      const folders = Array.from(new Set([...(Array.isArray(rec.subfolders) ? rec.subfolders : []), ...DEFAULT_SUBFOLDERS]));
       const allDocs = Array.isArray(rec.images) ? rec.images : [];
       const filteredDocs =
         activeDetailFolderFilter === 'ALL'
@@ -5948,14 +6050,23 @@
               <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p class="text-xs font-bold text-slate-900">${escapeHtml(t.name)}</p>
-                  <p class="text-[11px] text-slate-500">${escapeHtml([t.dosage, t.frequency].filter(Boolean).join(' • ') || 'As prescribed')}</p>
+                  <p class="text-[11px] text-slate-500">${escapeHtml(
+                    [
+                      t.dosage,
+                      t.frequency,
+                      t.numDays ? `${t.numDays} days` : '',
+                      t.startDate ? `Start/Given: ${t.startDate}` : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' • ') || 'As prescribed'
+                  )}</p>
                 </div>
                 ${t.notes ? `<span class="text-[11px] px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 font-semibold">${escapeHtml(t.notes)}</span>` : ''}
               </div>
             `
               )
               .join('')
-          : '<p class="text-xs text-slate-400 italic">No active tablets logged.</p>';
+          : '<p class="text-xs text-slate-400 italic">No active tablet/injection/vaccination logged.</p>';
 
       const pastTabsHtml =
         Array.isArray(rec.pastTablets) && rec.pastTablets.length
@@ -6032,7 +6143,12 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-slate-100/70 p-4 rounded-2xl border border-slate-200/80 space-y-2.5">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-teal-800"><i class="fa-solid fa-pills mr-1"></i> Current Tablets (${(rec.currentTablets || []).length})</h4>
+            ${
+              rec.anyAllergies
+                ? `<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900"><strong>Any Allergies:</strong> ${escapeHtml(rec.anyAllergies)}</div>`
+                : ''
+            }
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-teal-800"><i class="fa-solid fa-pills mr-1"></i> Current Tablet/Injection/Vaccination (${(rec.currentTablets || []).length})</h4>
             <div class="space-y-2">${curTabsHtml}</div>
           </div>
           <div class="bg-slate-100/70 p-4 rounded-2xl border border-slate-200/80 space-y-2.5">
