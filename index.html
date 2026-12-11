@@ -10,7 +10,7 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Med ASIA Health World | Clinic, Pharmacy, Rx Pad & Patient/Clinic Vault</title>
+  <title>Med ASIA Health World | Clinic, Pharmacy, Rx Pad & Personal Health Log</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
@@ -266,6 +266,20 @@
       </div>
     </div>
 
+    <!-- Emergency & Telemedicine Notice -->
+    <div class="bg-amber-50 border-l-4 border-[#F31D11] rounded-2xl p-4 text-xs text-slate-800 space-y-1 shadow-xs">
+      <p class="font-extrabold text-[#F31D11] flex items-center gap-1.5">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>Medical &amp; Telemedicine Notice</span>
+      </p>
+      <p class="leading-relaxed">
+        <strong>Not for medical emergencies:</strong> In case of chest pain, severe breathlessness, stroke symptoms, trauma, or any emergency, call <strong>108 / 112</strong> or visit the nearest hospital emergency department immediately.
+      </p>
+      <p class="leading-relaxed text-slate-600">
+        Online consultations follow the Telemedicine Practice Guidelines (India) and have clinical limitations; an in-person physical examination or diagnostic test may be advised before prescribing.
+      </p>
+    </div>
+
     <!-- 7-Box Options Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
       <!-- BOX 1: PATIENT/CLINIC VAULT -->
@@ -285,15 +299,15 @@
           </div>
           <div>
             <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-teal-700 transition">
-              1. Patient/Clinic Vault
+              1. Personal Health Log
             </h3>
             <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-              Multi-user 4-digit PIN vault for vitals, tablets, doctors, upcoming tests, AI prescription autofill & Google Drive sync.
+              PIN-locked browser organizer for personal health notes, prescriptions, OCR text scan autofill & optional Google Drive backup.
             </p>
           </div>
         </div>
         <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-teal-700">
-          <span>Open Patient/Clinic Vault</span>
+          <span>Open Personal Health Log</span>
           <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
         </div>
       </button>
@@ -469,7 +483,7 @@
                 </span>
               </div>
               <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                Simple clinical prescription pad with separate doctor profiles, personal security question PIN reset, saved tablet suggestions, JPEG/PDF print export & direct save to Patient/Clinic Vault.
+                Simple clinical prescription pad with separate doctor profiles, personal security question PIN reset, saved tablet suggestions, JPEG/PDF print export & direct save to Personal Health Log.
               </p>
             </div>
           </div>
@@ -599,13 +613,13 @@
           <div class="w-14 h-14 bg-white/15 backdrop-blur-md rounded-2xl flex items-center justify-center mx-auto mb-3 border border-white/25 shadow-inner">
             <i id="lockIcon" class="fa-solid fa-shield-halved text-2xl text-white"></i>
           </div>
-          <h2 class="text-xl font-bold tracking-tight">Patient/Clinic Vault</h2>
+          <h2 class="text-xl font-bold tracking-tight">Personal Health Log</h2>
           <p id="pinSubtitle" class="text-teal-100 text-xs mt-1 font-medium">Enter your 4-digit PIN to unlock records</p>
         </div>
 
         <div class="bg-amber-50 border-b border-amber-200/80 px-4 py-2 flex items-center justify-center gap-2 text-center">
           <i class="fa-solid fa-shield-halved text-amber-600 text-xs shrink-0"></i>
-          <p class="text-xs font-semibold text-amber-900">Non-sensitive logs only</p>
+          <p class="text-xs font-semibold text-amber-900">Personal record-keeping only • Avoid shared/public devices</p>
         </div>
 
         <div class="p-6 sm:p-7">
@@ -631,7 +645,7 @@
             </button>
           </div>
 
-          <!-- Saved Patient/Clinic Vault Profile Quick Selector -->
+          <!-- Saved Personal Health Log Profile Quick Selector -->
           <div id="pvSavedProfilesWrapper" class="hidden mb-3">
             <label for="pvSavedProfileSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
               Quick Select Saved Account on This Device
@@ -776,7 +790,7 @@
 
     <!-- UNLOCKED PATIENT/CLINIC VAULT SHELL -->
     <div id="appShell" class="hidden flex-1 flex flex-col">
-      <!-- Sub-toolbar for Patient/Clinic Vault -->
+      <!-- Sub-toolbar for Personal Health Log -->
       <div class="bg-white border-b border-slate-200 px-4 py-3">
         <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex items-center gap-2.5">
@@ -785,9 +799,9 @@
             </div>
             <div>
               <div class="flex items-center gap-2">
-                <h2 class="font-extrabold text-slate-900 text-sm sm:text-base leading-none">Patient/Clinic Vault</h2>
+                <h2 class="font-extrabold text-slate-900 text-sm sm:text-base leading-none">Personal Health Log</h2>
                 <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-                  Non-sensitive logs only
+                  Personal record-keeping only • Avoid shared/public devices
                 </span>
               </div>
               <p class="text-[11px] text-slate-500 mt-0.5">Structured patient records, tablets, doctors & subfolders</p>
@@ -827,7 +841,7 @@
 
       </div>
 
-      <!-- Patient/Clinic Vault Main Content -->
+      <!-- Personal Health Log Main Content -->
       <div class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-5">
         <!-- KPI Summary Cards -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -908,7 +922,7 @@
                 class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <i class="fa-solid fa-paper-plane text-emerald-700"></i>
-                <span>Send to Any Vault Cloud</span>
+                <span>Export &amp; Share Record (Local Tag)</span>
               </button>
 
               <div class="flex items-center gap-1.5">
@@ -1057,7 +1071,7 @@
           <label for="rxFileInput" id="rxDropzone" class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-[#0B9B2E] bg-slate-50 hover:bg-emerald-50/40 rounded-xl p-5 cursor-pointer transition text-center">
             <i class="fa-solid fa-cloud-arrow-up text-2xl text-[#0B9B2E] mb-2"></i>
             <span class="text-xs sm:text-sm font-bold text-slate-800">Tap to Upload Prescription Photo / PDF</span>
-            <span class="text-[11px] text-slate-500 mt-0.5">Generates a clickable link inside the Med ASIA WhatsApp message</span>
+            <span class="text-[11px] text-slate-500 mt-0.5">Attach prescription directly in WhatsApp chat (no public file upload)</span>
             <input type="file" id="rxFileInput" accept="image/*,.pdf" class="hidden" onchange="handleFilePreview(this, 'rxPreviewBox', 'rxFileName', 'rxImgPreview', 'rx')" />
           </label>
           <div id="rxPreviewBox" class="hidden mt-2.5 p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between gap-3">
@@ -1065,7 +1079,7 @@
               <img id="rxImgPreview" class="hidden w-12 h-12 rounded-lg object-cover border border-emerald-300 shrink-0" alt="Prescription preview" />
               <div class="min-w-0">
                 <p id="rxFileName" class="text-xs font-bold text-emerald-900 truncate"></p>
-                <p id="rxUploadStatus" class="text-[11px] font-semibold text-emerald-700">Preparing clickable link for WhatsApp...</p>
+                <p id="rxUploadStatus" class="text-[11px] font-semibold text-emerald-700">Selected locally — attach directly inside WhatsApp chat (no public upload)</p>
               </div>
             </div>
             <button type="button" onclick="clearFilePreview('rxFileInput', 'rxPreviewBox', 'rxImgPreview', 'rx')" class="text-xs font-bold text-[#F31D11] hover:underline shrink-0 cursor-pointer">Remove</button>
@@ -1176,6 +1190,16 @@
           </div>
         </div>
 
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-700 space-y-2">
+          <p>
+            <strong>Pharmacy Regulatory Notice:</strong> Schedule H, H1, and X medicines are dispensed strictly against a valid prescription from a Registered Medical Practitioner in accordance with the Drugs and Cosmetics Act &amp; Rules. WhatsApp/UPI coordination is subject to pharmacist verification.
+          </p>
+          <label class="flex items-start gap-2 cursor-pointer font-semibold text-slate-900">
+            <input type="checkbox" id="pharmConsentCheck" required class="mt-0.5 rounded border-slate-300 text-[#0B9B2E] focus:ring-[#0B9B2E]" />
+            <span>I confirm that the details/prescription provided are genuine, and I consent to Med ASIA Health World processing my name, contact, address, and order details for pharmacy fulfillment as described in the Privacy Notice.</span>
+          </label>
+        </div>
+
         <button type="submit" id="pharmSubmitBtn" class="w-full py-3.5 px-5 rounded-xl bg-[#0B9B2E] hover:bg-emerald-700 text-white font-extrabold text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer">
           <span>Place Pharmacy Order</span>
           <i class="fa-solid fa-arrow-right"></i>
@@ -1213,7 +1237,7 @@
           <label for="labFileInput" id="labDropzone" class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-[#F31D11] bg-slate-50 hover:bg-red-50/30 rounded-xl p-5 cursor-pointer transition text-center">
             <i class="fa-solid fa-cloud-arrow-up text-2xl text-[#F31D11] mb-2"></i>
             <span class="text-xs sm:text-sm font-bold text-slate-800">Tap to Upload Lab Request / Prescription</span>
-            <span class="text-[11px] text-slate-500 mt-0.5">Generates a clickable link inside the Med ASIA WhatsApp message</span>
+            <span class="text-[11px] text-slate-500 mt-0.5">Attach prescription directly in WhatsApp chat (no public file upload)</span>
             <input type="file" id="labFileInput" accept="image/*,.pdf" class="hidden" onchange="handleFilePreview(this, 'labPreviewBox', 'labFileName', 'labImgPreview', 'lab')" />
           </label>
           <div id="labPreviewBox" class="hidden mt-2.5 p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between gap-3">
@@ -1221,7 +1245,7 @@
               <img id="labImgPreview" class="hidden w-12 h-12 rounded-lg object-cover border border-emerald-300 shrink-0" alt="Lab prescription preview" />
               <div class="min-w-0">
                 <p id="labFileName" class="text-xs font-bold text-emerald-900 truncate"></p>
-                <p id="labUploadStatus" class="text-[11px] font-semibold text-emerald-700">Preparing clickable link for WhatsApp...</p>
+                <p id="labUploadStatus" class="text-[11px] font-semibold text-emerald-700">Selected locally — attach directly inside WhatsApp chat (no public upload)</p>
               </div>
             </div>
             <button type="button" onclick="clearFilePreview('labFileInput', 'labPreviewBox', 'labImgPreview', 'lab')" class="text-xs font-bold text-[#F31D11] hover:underline shrink-0 cursor-pointer">Remove</button>
@@ -1352,6 +1376,16 @@
               </div>
             </label>
           </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-700 space-y-2">
+          <p>
+            <strong>Diagnostic Lab Notice:</strong> Fasting requirements and clinical test suitability should be confirmed with your advising physician or our phlebotomy team prior to sample collection.
+          </p>
+          <label class="flex items-start gap-2 cursor-pointer font-semibold text-slate-900">
+            <input type="checkbox" id="bloodConsentCheck" required class="mt-0.5 rounded border-slate-300 text-[#0B9B2E] focus:ring-[#0B9B2E]" />
+            <span>I consent to Med ASIA Health World collecting and using my personal and test booking details for sample collection and report coordination as per the Privacy Notice.</span>
+          </label>
         </div>
 
         <button type="submit" id="bloodSubmitBtn" class="w-full py-3.5 px-5 rounded-xl bg-[#0B9B2E] hover:bg-emerald-700 text-white font-extrabold text-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer">
@@ -1560,7 +1594,7 @@
           </div>
           <div>
             <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Digital Prescription Pad</h2>
-            <p class="text-[11px] text-slate-500">Export JPEG/PDF for print or save directly into Patient/Clinic Vault</p>
+            <p class="text-[11px] text-slate-500">Export JPEG/PDF for print or save directly into Personal Health Log</p>
           </div>
         </div>
 
@@ -1593,11 +1627,11 @@
 
           <button
             type="button"
-            onclick="openRxSaveMailModal()"
+            onclick="if (validateRxRequiredFields(true)) openRxSaveMailModal()"
             class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer"
           >
             <i class="fa-solid fa-shield-halved"></i>
-            <span>Send to Any Vault Cloud</span>
+            <span>Export &amp; Share Record (Local Tag)</span>
           </button>
 
           <button
@@ -1682,8 +1716,9 @@
                 <input
                   type="text"
                   id="rxDoctorRegNoInput"
-                  oninput="saveActiveDoctorRegNo(this.value)"
-                  placeholder="Reg. No. (saved for doctor)"
+                  required
+                  oninput="saveActiveDoctorRegNo(this.value); validateRxRequiredFields(false);"
+                  placeholder="Reg. No. * (Required)"
                   class="px-2.5 py-1 text-xs font-semibold text-indigo-900 bg-indigo-50/70 border border-indigo-200 rounded-lg sm:text-right focus:outline-none focus:border-indigo-500"
                 />
               </div>
@@ -1707,8 +1742,12 @@
               <input type="text" id="rxPatientAgeSex" placeholder="e.g., 35 / M" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-indigo-600" />
             </div>
             <div class="sm:col-span-3">
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Date</label>
-              <input type="date" id="rxDate" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-indigo-600" />
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Date</label>
+                <span id="rxAutoIdBadge" class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200 font-mono text-[10px] font-bold">—</span>
+              </div>
+              <input type="date" id="rxDate" onchange="refreshRxAutoIdForActiveLogin()" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-indigo-600" />
+              <input type="hidden" id="rxGeneratedIdInput" value="" />
             </div>
           </div>
 
@@ -1791,8 +1830,8 @@
               <textarea id="rxAdvice" rows="2" placeholder="e.g., Warm saline gargles, plenty of fluids, rest..." class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-indigo-600"></textarea>
             </div>
             <div>
-              <label class="block text-xs font-extrabold text-slate-700 mb-1">Next Follow-Up Date</label>
-              <input type="date" id="rxFollowUpDate" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-indigo-600" />
+              <label class="block text-xs font-extrabold text-slate-700 mb-1">Next Follow-Up Date <span class="text-[#F31D11]">*</span></label>
+              <input type="date" id="rxFollowUpDate" required onchange="validateRxRequiredFields(false);" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-indigo-600" />
             </div>
           </div>
 
@@ -1806,8 +1845,8 @@
                 class="w-20 h-20 object-contain rounded-lg border border-slate-200 bg-white p-1 shrink-0"
               />
               <div class="text-[11px] text-slate-500 leading-snug">
-                <p>Generated with medasia.in</p>
-                <p>(A Medasia health world webapp)</p>
+                <p class="font-semibold text-slate-600">Generated via medasia.in • Issued by Registered Medical Practitioner</p>
+                <p>(Verify Rx &amp; Reg. No. before dispensing • Not valid for restricted/controlled drugs via teleconsult)</p>
               </div>
             </div>
             <div class="sm:text-right text-xs text-slate-600">
@@ -2041,6 +2080,13 @@
           </div>
         </div>
 
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-700">
+          <label class="flex items-start gap-2 cursor-pointer font-semibold text-slate-900">
+            <input type="checkbox" id="apptConsentCheck" required class="mt-0.5 rounded border-slate-300 text-[#0B9B2E] focus:ring-[#0B9B2E]" />
+            <span>I consent to consultation booking (and telemedicine terms, if online) and authorize Med ASIA Health World to process my contact and symptom details for appointment scheduling in accordance with the Privacy Notice.</span>
+          </label>
+        </div>
+
         <button type="submit" id="apptSubmitBtn" class="w-full py-3.5 px-5 rounded-xl bg-[#0B9B2E] hover:bg-emerald-700 text-white font-extrabold text-sm shadow-xs transition cursor-pointer">
           Confirm Appointment
         </button>
@@ -2071,6 +2117,10 @@
           <input type="email" id="fitnessOptionalGmail" oninput="syncGmailInputValues(this.value)" placeholder="Enter Gmail ID in case you want to save" class="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0B9B2E]" />
         </div>
 
+        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-950 leading-relaxed">
+          <strong>Wellness &amp; Fitness Disclaimer:</strong> Coaching plans provide general fitness and lifestyle guidance—not medical treatment or guaranteed clinical outcomes. If you have cardiac, metabolic, orthopaedic, or post-surgical conditions, consult your physician before starting.
+        </div>
+
         <p class="text-xs text-slate-600">Tap a coaching package below to pay via UPI QR or connect directly:</p>
 
         <div class="space-y-2.5">
@@ -2088,7 +2138,7 @@
                 <span class="text-sm font-extrabold text-slate-900">6 Month Package</span>
                 <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#0B9B2E] text-white">Popular</span>
               </div>
-              <div class="text-[11px] text-slate-600">Complete body transformation &amp; tracking</div>
+              <div class="text-[11px] text-slate-600">Structured fitness, lifestyle &amp; habit tracking</div>
             </div>
             <span class="text-base font-extrabold text-[#0B9B2E]">Rs. 30,000</span>
           </button>
@@ -2166,7 +2216,7 @@
         </div>
 
         <div id="upiAttachmentReminder" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-900 text-left">
-          <strong>Prescription Link Included:</strong> Your uploaded prescription link is automatically embedded inside the Med ASIA WhatsApp message (+91 90428 69392).
+          <strong>Direct WhatsApp Attachment:</strong> For your privacy, files are not uploaded to public links. After opening WhatsApp (+91 90428 69392), tap the paperclip/attach icon to send your prescription directly.
         </div>
 
         <div class="space-y-2.5 pt-1">
@@ -2236,7 +2286,7 @@
       <div class="bg-amber-50/90 border-b border-amber-200/80 px-6 py-2 text-xs font-semibold text-amber-900 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <i class="fa-solid fa-shield-halved text-amber-600 shrink-0"></i>
-          <span>Non-sensitive logs only</span>
+          <span>Personal record-keeping only • Avoid shared/public devices</span>
         </div>
         <span class="text-[11px] text-amber-800 font-normal">Images & PDFs auto-compressed</span>
       </div>
@@ -2249,10 +2299,10 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-xs font-bold uppercase tracking-wider text-teal-800 flex items-center gap-1.5">
-                <i class="fa-solid fa-wand-magic-sparkles text-teal-600"></i> Scan or Upload Prescription / Record to Autofill
+                <i class="fa-solid fa-wand-magic-sparkles text-teal-600"></i> OCR Text Scan Autofill — Scan or Upload Prescription to Extract Text (Verify Manually)
               </h3>
               <p class="text-[11px] text-slate-600 mt-0.5">
-                Take a photo or upload a prescription/record (Image or PDF) to auto-fill all sections below.
+                Runs local browser OCR (Tesseract) to extract text for convenience. Does not diagnose or validate prescriptions—verify all fields manually.
               </p>
             </div>
 
@@ -2293,9 +2343,9 @@
           <div id="aiAutofillDisclaimer" class="hidden bg-amber-100/95 border border-amber-400 rounded-xl p-3 flex items-start gap-2.5 text-amber-950 shadow-xs">
             <i class="fa-solid fa-triangle-exclamation text-amber-700 text-sm mt-0.5 shrink-0"></i>
             <div class="text-xs leading-relaxed">
-              <p class="font-bold text-amber-950">Cannot rely 100% on autofill — please check once!</p>
+              <p class="font-bold text-amber-950">OCR Text-Extraction Aid Only — Verify All Fields Before Saving</p>
               <p class="text-[11px] text-amber-900 mt-0.5">
-                Handwriting, tablet dosages, dates, and doctor names may be misread. Please verify all highlighted fields before saving.
+                This tool only extracts text from uploaded images/PDFs for convenience and does <strong>not</strong> provide medical diagnosis, clinical advice, or prescription validation. Handwriting, dosages, and dates may be misread—please verify every field against the original document.
               </p>
             </div>
           </div>
@@ -2477,7 +2527,7 @@
               <i class="fa-solid fa-file-arrow-up"></i>
             </div>
             <p class="text-xs font-semibold text-slate-700">Click to upload or drag & drop Images or PDFs</p>
-            <p class="text-[11px] text-slate-500 mt-0.5">Non-sensitive logs only • Auto-compresses JPG/PNG/WebP & PDF files</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Personal record-keeping only • Avoid shared/public devices • Auto-compresses JPG/PNG/WebP & PDF files</p>
           </div>
 
           <div id="formImagePreviews" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 mt-2.5 empty:hidden"></div>
@@ -2779,7 +2829,7 @@
             <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-200 text-emerald-950">Works Right Now</span>
           </div>
           <p class="text-[11px] text-emerald-900 leading-relaxed">
-            Downloads your encrypted/structured vault backup (<code class="bg-white px-1 rounded">medasia_vault_backup.json</code>) and opens your own Google Drive so you can drop it in, or restore an existing backup file anytime.
+            Downloads your plain JSON backup file (<code class="bg-white px-1 rounded">medasia_health_backup.json</code>) and opens your own Google Drive so you can drop it in, or restore an existing backup file anytime.
           </p>
           <div class="flex flex-wrap gap-2 pt-1">
             <button
@@ -2913,7 +2963,7 @@
       <div class="px-6 py-4 bg-gradient-to-r from-teal-700 to-indigo-700 text-white flex items-center justify-between">
         <div class="flex items-center gap-2">
           <i class="fa-solid fa-envelope-circle-check"></i>
-          <h3 class="font-bold text-sm">Send to your/others patient/clinic vault cloud</h3>
+          <h3 class="font-bold text-sm">Tag for Local Profile Import</h3>
         </div>
         <button type="button" onclick="closeRxSaveMailModal()" class="text-white/80 hover:text-white cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
@@ -2922,7 +2972,7 @@
 
       <form onsubmit="confirmSavePrescriptionToMailId(event)" class="p-6 space-y-4">
         <p class="text-xs text-slate-600 leading-relaxed">
-          Enter any Mail ID to tag and save this prescription directly into the Patient/Clinic Vault.
+          Enter any Mail ID to tag and save this prescription directly into the Personal Health Log.
         </p>
 
         <div>
@@ -3010,7 +3060,7 @@
       <div class="px-6 py-4 bg-gradient-to-r from-teal-700 to-emerald-600 text-white flex items-center justify-between">
         <div class="flex items-center gap-2">
           <i class="fa-solid fa-paper-plane"></i>
-          <h3 class="font-bold text-sm">Send to Any Vault Cloud</h3>
+          <h3 class="font-bold text-sm">Export &amp; Share Record (Local Tag)</h3>
         </div>
         <button type="button" onclick="closeSendRecordToGmailModal()" class="text-white/80 hover:text-white cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
@@ -3041,7 +3091,7 @@
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs font-semibold focus:outline-none focus:border-teal-600"
           />
           <p class="text-[10px] text-slate-500 mt-1">
-            Tags this record with the patient&apos;s Gmail ID so when they open the vault with that Gmail ID, they are prompted to accept it into their vault.
+            Tags a local copy in this browser with the recipient&apos;s Gmail ID so when that profile opens on this device, they are prompted to import it.
           </p>
         </div>
 
@@ -3057,7 +3107,7 @@
             type="submit"
             class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold shadow-xs cursor-pointer"
           >
-            Send to Any Vault Cloud
+            Export &amp; Share Record (Local Tag)
           </button>
         </div>
       </form>
@@ -3070,9 +3120,80 @@
       <div>
         <strong class="text-slate-800">Med ASIA Health World</strong> &bull; Mogappair East, Chennai - 600037
       </div>
-      <div class="font-medium">6:30 AM – 10:30 PM (Mon – Sun)</div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button type="button" onclick="document.getElementById('legalPrivacyModal').classList.remove('hidden')" class="font-bold text-[#0B9B2E] hover:underline cursor-pointer">
+          Privacy Policy, Terms of Use, Medical Disclaimer &amp; Refund Policy
+        </button>
+        <span class="font-medium">6:30 AM – 10:30 PM (Mon – Sun)</span>
+      </div>
     </div>
   </footer>
+
+  <!-- Privacy Notice & Terms Modal (DPDP & Telemedicine Compliance) -->
+  <div id="legalPrivacyModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto flex flex-col max-h-[88vh]">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Compliance &amp; Data Protection</span>
+          <h3 class="text-base font-extrabold">Privacy Policy, Terms of Use, Medical Disclaimer &amp; Refund Policy of Use</h3>
+        </div>
+        <button type="button" onclick="document.getElementById('legalPrivacyModal').classList.add('hidden')" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4 text-xs text-slate-700 leading-relaxed">
+        <div>
+          <h4 class="font-extrabold text-slate-900 text-sm mb-1">1. Data We Collect &amp; Purpose (DPDP Notice)</h4>
+          <p>
+            Med ASIA Health World collects your name, mobile number, optional Gmail ID, delivery/collection address, appointment preferences, and voluntary health/prescription logs solely to schedule consultations, coordinate pharmacy and lab requests, and provide personal/clinic record storage.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-extrabold text-slate-900 text-sm mb-1">2. Storage &amp; Third-Party Services</h4>
+          <p>
+            Vault records are stored locally in your browser (<code class="bg-slate-100 px-1 rounded">localStorage</code>) and, only if you initiate Google Drive sync, in your own Google Drive App Data space. Booking confirmations initiated by you are transmitted via WhatsApp (+91 90428 69392 / +91 93452 64316). Basic site analytics (Google Tag Manager) may collect non-clinical usage metrics.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-extrabold text-slate-900 text-sm mb-1">3. Your Rights: Consent Withdrawal &amp; Erasure</h4>
+          <p>
+            You may withdraw consent or delete your account and cloud sync file anytime using the <strong>Account Deletion</strong> section on the home screen (and clearing browser storage for local data).
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-extrabold text-slate-900 text-sm mb-1">4. Medical, Telemedicine &amp; Pharmacy Terms</h4>
+          <p>
+            This portal is not for medical emergencies. Online consultations follow applicable Indian Telemedicine guidelines. Prescription drugs are supplied only against a valid prescription from a Registered Medical Practitioner.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-extrabold text-slate-900 text-sm mb-1">5. Refund &amp; Cancellation Policy</h4>
+          <p>
+            Appointments cancelled at least 2 hours prior to the scheduled slot may be rescheduled or refunded. Pharmacy and diagnostic test payments are reconciled against actual items dispensed or samples collected. For billing or refund assistance, contact +91 90428 69392.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <h4 class="font-extrabold text-slate-900 text-xs mb-1">6. Grievance &amp; Data Protection Contact</h4>
+          <p>
+            <strong>Clinic:</strong> Med ASIA Health World, 4/559, Block 2, J J Nagar, Valayapathi Salai, Mogappair East, Chennai - 600037<br />
+            <strong>Phone / WhatsApp:</strong> +91 90428 69392
+          </p>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
+        <button type="button" onclick="document.getElementById('legalPrivacyModal').classList.add('hidden')" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- ===================================================================== -->
   <!-- COMPLETE APPLICATION SCRIPT                                           -->
@@ -3178,6 +3299,7 @@
         id: 'doc-sanjay',
         name: 'Dr. A.K. Sanjay',
         qualifications: 'M.B.B.S., M.S. (Ortho), F.A.S.M.',
+        regNo: '', // Add State Medical Council / Reg. No.
         department: 'Orthopaedics & Sports Medicine',
         specialty: 'Consultant Sports Orthopaedician & Arthroscopy Surgeon',
         timings: 'Mon – Sat • 4:00 PM – 6:00 PM',
@@ -3191,6 +3313,7 @@
         id: 'doc-vignesh',
         name: 'Dr. Vignesh M.',
         qualifications: 'M.B.B.S., M.S. (Ortho), F.A.S.M.',
+        regNo: '', // Add State Medical Council / Reg. No.
         department: 'Orthopaedics & Sports Medicine',
         specialty: 'Consultant Sports Orthopaedician & Joint Specialist',
         timings: 'Mon – Sat • 6:30 PM – 8:30 PM',
@@ -3204,6 +3327,7 @@
         id: 'doc-abinaya',
         name: 'Dr. Abinaya Karthikeyan',
         qualifications: 'M.B.B.S., M.S. (General surgery), M.R.C.S. (Edin.), M.Ch. (Plastic & reconstructive surgery)',
+        regNo: '', // Add State Medical Council / Reg. No.
         department: 'Plastic & reconstructive surgery',
         specialty: 'Consultant Plastic surgeon • Hand & upper limb surgery • Burn care • Diabetic foot • Reconstructive surgery',
         timings: 'Mon – Sat • 4:00 PM – 6:00 PM',
@@ -3217,6 +3341,7 @@
         id: 'doc-ritesh',
         name: 'Dr. Ritesh Santosham',
         qualifications: 'M.D., F.R.C.R(UK)., C.E.R(IIT- Kgp), Fellowship in clinical oncology (TMC-Kolkata)',
+        regNo: '', // Add State Medical Council / Reg. No.
         department: 'Oncology',
         specialty: 'Consultant Clinical Oncologist and Palliative Care physician • Cancer management, radiotherapy, chemotherapy, immunotherapy, targeted therapies, pain relief & integrated palliative care',
         timings: 'Mon – Sat • 4:00 PM – 6:00 PM',
@@ -3230,6 +3355,7 @@
         id: 'doc-basith',
         name: 'Dr. N M Basith Ahamed',
         qualifications: 'M.B.B.S., M.D (Gen Med)',
+        regNo: '', // Add State Medical Council / Reg. No.
         department: 'General Physician',
         specialty: 'General Medicine & Geriatric Medicine • Consultant and Geriatric trained',
         timings: 'Mon – Sat • 4:00 PM – 10:00 PM',
@@ -3243,6 +3369,7 @@
         id: 'doc-arun',
         name: 'Dr. Arun Ezhilarasan',
         qualifications: 'M.B.B.S., M.S., M.Ch. (Vascular)',
+        regNo: '', // Add State Medical Council / Reg. No.
         department: 'Vascular',
         specialty: 'Consultant Vascular & Endovascular Surgeon',
         timings: 'Mon – Sat • 4:00 PM – 5:00 PM • By Appointment • Evening',
@@ -3256,6 +3383,7 @@
         id: 'doc-shivapriya',
         name: 'Dr. Shiva Priya',
         qualifications: 'M.B.B.S., M.S. (E.N.T.)',
+        regNo: '', // Add State Medical Council / Reg. No.
         department: 'E.N.T.',
         specialty: 'Consultant E.N.T. & Head and Neck Surgeon',
         timings: 'Mon – Sat • 5:00 PM – 6:00 PM',
@@ -3269,6 +3397,7 @@
         id: 'doc-shruthi',
         name: 'Dr. Shruthi P',
         qualifications: 'M.B.B.S., M.D. (Paediatrics)',
+        regNo: '', // Add State Medical Council / Reg. No.
         department: 'Paediatrics',
         specialty: 'Consultant Paediatrician & Paediatric Intensivist',
         timings: 'Mon – Sat • 5:30 PM – 7:30 PM',
@@ -3282,6 +3411,7 @@
         id: 'doc-salena',
         name: 'Dr. Salena Rose',
         qualifications: 'P.T., C.O.M.T., F.C.C.,',
+        regNo: '', // Add State Medical Council / Reg. No.
         department: 'Sports physio',
         specialty: 'Sports & Musculoskeletal Physiotherapist',
         timings: 'Mon – Sat • 10:00 AM – 8:00 PM',
@@ -3295,6 +3425,7 @@
         id: 'doc-aravind',
         name: 'Dr. Aravind Kumar',
         qualifications: 'M.B.B.S., A.M.C.',
+        regNo: '', // Add State Medical Council / Reg. No.
         department: 'General Physician',
         specialty: 'General Physician • Geriatric Medicine',
         timings: 'Mon–Sat • 7:00 PM – 9:00 PM',
@@ -3399,6 +3530,7 @@
 
             <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">${doc.name}</h3>
             <p class="text-xs font-bold text-slate-600 mt-0.5">${doc.qualifications}</p>
+            ${doc.regNo ? `<p class="text-[11px] font-semibold text-teal-800 mt-0.5">Reg. No.: ${doc.regNo}</p>` : ''}
             <p class="text-xs text-slate-500 mt-1">${doc.specialty}</p>
 
             <div class="mt-3 pt-3 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-slate-700">
@@ -3461,6 +3593,10 @@
     function submitAppointmentBooking(event) {
       event.preventDefault();
       if (!activeDoctor) return;
+      if (!document.getElementById('apptConsentCheck')?.checked) {
+        showToast('Please tick the consent & terms checkbox before confirming.', 'error');
+        return;
+      }
 
       const dateEl = document.getElementById('apptDate');
       const slotEl = document.getElementById('apptSlot');
@@ -3590,32 +3726,12 @@
     }
 
     async function uploadPrescriptionFileForLink(file, key, statusEl) {
-      try {
-        if (statusEl) {
-          statusEl.textContent = 'Uploading prescription to generate clickable WhatsApp link...';
-          statusEl.className = 'text-[11px] font-semibold text-amber-700';
-        }
-        const preparedFile = await compressImageIfNeeded(file);
-
-        const fd = new FormData();
-        fd.append('file', preparedFile, preparedFile.name);
-        const res = await fetch('https://tmpfiles.org/api/v1/upload', { method: 'POST', body: fd });
-        if (res.ok) {
-          const json = await res.json();
-          if (json && json.data && json.data.url) {
-            uploadedFileUrls[key] = json.data.url;
-            if (statusEl) {
-              statusEl.textContent = 'Ready! Clickable prescription link will be sent inside WhatsApp.';
-              statusEl.className = 'text-[11px] font-bold text-emerald-700';
-            }
-            return json.data.url;
-          }
-        }
-      } catch (_) {}
-
+      // No external/public file hosting used for privacy & DPDP compliance.
+      // File stays locally in the user's browser and is attached directly by the user in WhatsApp chat.
+      uploadedFileUrls[key] = null;
       if (statusEl) {
-        statusEl.textContent = 'Uploaded locally. Tap paperclip in WhatsApp chat if link is unavailable.';
-        statusEl.className = 'text-[11px] font-semibold text-slate-600';
+        statusEl.textContent = 'Selected locally (no public upload). Attach this file directly inside WhatsApp chat.';
+        statusEl.className = 'text-[11px] font-bold text-emerald-700';
       }
       return null;
     }
@@ -3807,6 +3923,10 @@
 
     async function submitPharmacyOrder(event) {
       event.preventDefault();
+      if (!document.getElementById('pharmConsentCheck')?.checked) {
+        showToast('Please tick the pharmacy & privacy consent checkbox before placing the order.', 'error');
+        return;
+      }
       const medTextEl = document.getElementById('medicineText');
       const nameEl = document.getElementById('pharmPatientName');
       const phoneEl = document.getElementById('pharmPatientPhone');
@@ -3896,6 +4016,10 @@
 
     async function submitBloodTestOrder(event) {
       event.preventDefault();
+      if (!document.getElementById('bloodConsentCheck')?.checked) {
+        showToast('Please tick the lab & privacy consent checkbox before confirming.', 'error');
+        return;
+      }
       const testTextEl = document.getElementById('bloodTestText');
       const dateEl = document.getElementById('bloodDate');
       const slotEl = document.getElementById('bloodSlot');
@@ -5050,7 +5174,7 @@
         if (btn) btn.className = 'px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer';
       } else {
         header.className = 'px-6 py-4 bg-gradient-to-r from-teal-700 to-emerald-600 text-white flex items-center justify-between';
-        title.textContent = 'Patient/Clinic Vault — Reset PIN';
+        title.textContent = 'Personal Health Log — Reset PIN';
         desc.textContent = 'Answer your personal security question to set a new 4-digit PIN without losing your records.';
         if (btn) btn.className = 'px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold cursor-pointer';
       }
@@ -5423,8 +5547,8 @@
           pdfDoc.setAuthor('');
           pdfDoc.setSubject('');
           pdfDoc.setKeywords([]);
-          pdfDoc.setProducer('Patient/Clinic Vault');
-          pdfDoc.setCreator('Patient/Clinic Vault');
+          pdfDoc.setProducer('Personal Health Log');
+          pdfDoc.setCreator('Personal Health Log');
           const compressedBytes = await pdfDoc.save({ useObjectStreams: true });
           const finalBytes = compressedBytes.byteLength < arrayBuffer.byteLength ? compressedBytes : new Uint8Array(arrayBuffer);
           const dataUrl = await uint8ToDataUrl(finalBytes, 'application/pdf');
@@ -7227,6 +7351,7 @@
       if (rxMedicines.length === 0) {
         rxMedicines = [{ name: '', dosage: '', frequency: '1-0-1', duration: '5 days', instructions: 'After food' }];
       }
+      refreshRxAutoIdForActiveLogin();
       renderRxClinicSelector();
       renderRxMedicines();
       renderRxSavedTabletsUI();
@@ -7423,6 +7548,89 @@
       }
     }
 
+    const RX_AUTO_ID_COUNTER_KEY = 'rx_daily_login_id_counter_v1';
+
+    function getOrCreateRxDailyId(loginKey, dateStr) {
+      const cleanDate = String(dateStr || new Date().toISOString().split('T')[0]).replace(/-/g, '');
+      const cleanLogin = String(loginKey || activeRxDoctor?.id || activeRxDoctor?.phone || 'default_doctor').trim().toLowerCase();
+      const bucketKey = `${cleanLogin}__${cleanDate}`;
+
+      let store = {};
+      try {
+        store = JSON.parse(localStorage.getItem(RX_AUTO_ID_COUNTER_KEY) || '{}') || {};
+      } catch {
+        store = {};
+      }
+
+      if (!store[bucketKey]) {
+        const usedToday = Object.entries(store)
+          .filter(([k]) => k.endsWith(`__${cleanDate}`))
+          .map(([, v]) => Number((String(v || '').match(/A(\d+)$/) || [])[1] || 0));
+        const nextNum = Math.max(100, ...usedToday) + (usedToday.length > 0 ? 1 : 0);
+        store[bucketKey] = `${cleanDate}-A${nextNum}`;
+        localStorage.setItem(RX_AUTO_ID_COUNTER_KEY, JSON.stringify(store));
+      }
+
+      return store[bucketKey];
+    }
+
+    function refreshRxAutoIdForActiveLogin() {
+      const dateEl = document.getElementById('rxDate');
+      const badgeEl = document.getElementById('rxAutoIdBadge');
+      const hiddenEl = document.getElementById('rxGeneratedIdInput');
+      const dateVal = dateEl?.value || new Date().toISOString().split('T')[0];
+      if (dateEl && !dateEl.value) dateEl.value = dateVal;
+
+      const loginId = activeRxDoctor?.id || activeRxDoctor?.phone || '';
+      if (!loginId) {
+        if (badgeEl) badgeEl.textContent = 'Rx ID: —';
+        if (hiddenEl) hiddenEl.value = '';
+        return '';
+      }
+
+      const rxId = getOrCreateRxDailyId(loginId, dateVal);
+      if (badgeEl) badgeEl.textContent = `Rx ID: ${rxId}`;
+      if (hiddenEl) hiddenEl.value = rxId;
+      return rxId;
+    }
+
+    function validateRxRequiredFields(showAlert = true) {
+      const regEl = document.getElementById('rxDoctorRegNoInput');
+      const followEl = document.getElementById('rxFollowUpDate');
+      const regOk = Boolean(regEl && regEl.value.trim());
+      const followOk = Boolean(followEl && followEl.value.trim());
+
+      if (regEl) {
+        if (!regOk) regEl.classList.add('field-error');
+        else regEl.classList.remove('field-error');
+      }
+      if (followEl) {
+        if (!followOk) followEl.classList.add('field-error');
+        else followEl.classList.remove('field-error');
+      }
+
+      if (!regOk || !followOk) {
+        if (!regOk && regEl) {
+          regEl.classList.remove('shake-error');
+          void regEl.offsetWidth;
+          regEl.classList.add('shake-error');
+        }
+        if (!followOk && followEl) {
+          followEl.classList.remove('shake-error');
+          void followEl.offsetWidth;
+          followEl.classList.add('shake-error');
+        }
+        if (showAlert) {
+          const missing = [];
+          if (!regOk) missing.push('Registration Number');
+          if (!followOk) missing.push('Next Follow-Up Date');
+          showToast(`Mandatory fields required: ${missing.join(' & ')}.`, 'error');
+        }
+        return false;
+      }
+      return true;
+    }
+
     function collectRxPadData() {
       const activeMeds = rxMedicines.filter((m) => String(m.name || '').trim());
       const clinicName = (document.getElementById('rxClinicNameInput')?.value || '').trim() || ALWAYS_SAVED_CLINIC.name;
@@ -7439,6 +7647,7 @@
         clinicAddress,
         doctorName: activeRxDoctor?.name || 'Dr. Consultant',
         doctorQual: document.getElementById('rxDoctorQualInput').value.trim(),
+        rxId: refreshRxAutoIdForActiveLogin(),
         doctorRegNo: regNoVal,
         patientName: document.getElementById('rxPatientName').value.trim(),
         patientPhone: document.getElementById('rxPatientPhone').value.trim(),
@@ -7528,6 +7737,13 @@
       ctx.font = '18px sans-serif';
       ctx.fillText(`Age/Sex: ${rx.ageSex || '—'}`, 560, y);
       ctx.fillText(`Date: ${rx.date}`, 930, y);
+      if (rx.rxId) {
+        y += 26;
+        ctx.fillStyle = '#4f46e5';
+        ctx.font = 'bold 17px monospace';
+        ctx.fillText(`Rx ID: ${rx.rxId}`, 930, y);
+        ctx.fillStyle = '#0f172a';
+      }
       if (rx.patientPhone) {
         y += 28;
         ctx.fillStyle = '#334155';
@@ -7640,8 +7856,8 @@
       ctx.fillStyle = '#64748b';
       ctx.font = '14px sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText('Generated with medasia.in', textX, canvas.height - 96);
-      ctx.fillText('(A Medasia health world webapp)', textX, canvas.height - 70);
+      ctx.fillText('Generated via medasia.in • Issued by Registered Medical Practitioner', textX, canvas.height - 96);
+      ctx.fillText('(Verify Rx & Reg. No. before dispensing)', textX, canvas.height - 70);
 
       // Bottom-right doctor name & signature label
       ctx.fillStyle = '#475569';
@@ -7656,6 +7872,7 @@
     }
 
     function exportPrescriptionAsJPEG() {
+      if (!validateRxRequiredFields(true)) return;
       const rx = collectRxPadData();
       if (!rx.patientName) {
         showToast('Please enter the patient name first.', 'error');
@@ -7674,6 +7891,7 @@
     }
 
     async function exportPrescriptionAsPDF() {
+      if (!validateRxRequiredFields(true)) return;
       const rx = collectRxPadData();
       if (!rx.patientName) {
         showToast('Please enter the patient name first.', 'error');
@@ -7739,6 +7957,7 @@
     }
 
     async function savePrescriptionToPatientVault(targetMailId = '') {
+      if (!validateRxRequiredFields(true)) return;
       const rx = collectRxPadData();
       if (!rx.patientName) {
         showToast('Please enter the patient name first.', 'error');
@@ -7836,8 +8055,8 @@
 
       showToast(
         cleanMail
-          ? `Saved prescription to Patient/Clinic Vault for ${cleanMail}!`
-          : `Saved prescription & tablets to Patient/Clinic Vault for ${rx.patientName}!`,
+          ? `Saved prescription to Personal Health Log for ${cleanMail}!`
+          : `Saved prescription & tablets to Personal Health Log for ${rx.patientName}!`,
         'success'
       );
     }
@@ -7995,7 +8214,7 @@
         portalServiceHistory,
       };
       const dateStr = new Date().toISOString().split('T')[0];
-      const fileName = `medasia_vault_backup_${dateStr}.json`;
+      const fileName = `medasia_health_backup_${dateStr}.json`;
       triggerDownload(JSON.stringify(backupPayload, null, 2), fileName, 'application/json');
 
       const stamp = new Date().toLocaleTimeString();
